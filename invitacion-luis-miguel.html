@@ -799,14 +799,15 @@
     .countdown-stage {
       display: none;
       width: 100%;
-      max-width: 900px;
+      max-width: 1240px;
       margin: auto;
       animation: revealIn 0.8s ease both;
     }
     .countdown-stage.visible { display: flex; }
     .countdown-card {
       min-height: min(72svh, 680px);
-      width: min(100%, 860px);
+      max-height: calc(100svh - 32px);
+      width: min(100%, 1180px);
       margin: auto;
       background:
         radial-gradient(ellipse at top, rgba(212,168,83,0.16), rgba(212,168,83,0) 55%),
@@ -1519,7 +1520,8 @@
       .teaser-text { font-size: clamp(17px, 4vw, 22px); }
       .teaser-hint { font-size: clamp(24px, 6vw, 34px); }
       .teaser-icon { font-size: 36px; }
-      .countdown-card { min-height: min(74svh, 560px); padding: 26px 16px; width: min(100%, 720px); }
+      .countdown-stage { max-width: 640px; }
+      .countdown-card { min-height: calc(100svh - 30px); max-height: calc(100svh - 30px); padding: 26px 16px; width: 100%; }
       .message-block { padding-right: 0; }
       .hero-photo { padding: 6px; margin-top: 12px; max-width: 100%; }
       .hero-photo img { max-height: 34svh; object-fit: cover; object-position: center top; }
@@ -1605,7 +1607,7 @@
       .teaser-text { font-size: clamp(15px, 1.8vw, 20px); line-height: 1.5; }
       .teaser-hint { margin: 12px 0 14px; font-size: clamp(22px, 2.8vw, 32px); }
       .teaser-icon { font-size: 30px; margin-bottom: 8px; }
-      .countdown-card { min-height: calc(100svh - 18px); width: min(100%, 900px); padding: 16px 16px; }
+      .countdown-card { min-height: calc(100svh - 18px); max-height: calc(100svh - 18px); width: min(100%, 1260px); padding: 16px 16px; }
       .countdown-number { font-size: clamp(90px, 20vw, 210px); margin: 4px 0; }
 
       .reveal { max-width: 1180px; }
@@ -1679,7 +1681,7 @@
       .open-hint { font-size: 9px; padding-top: 8px; gap: 10px; }
       .teaser, .countdown-stage { max-width: 1280px; }
       .teaser-card { width: min(100%, 1220px); min-height: min(72svh, 660px); max-height: calc(100svh - 32px); padding: 28px 30px 24px; }
-      .countdown-card { min-height: calc(100svh - 120px); padding: 24px 18px; }
+      .countdown-card { width: min(100%, 1220px); min-height: min(72svh, 660px); max-height: calc(100svh - 32px); padding: 24px 18px; }
       .countdown-number { font-size: clamp(120px, 22vw, 260px); }
       .ticket-top { padding: 28px 28px 22px; }
       .ticket-body { padding: 22px 28px 20px; gap: 18px 24px; }
@@ -1693,7 +1695,7 @@
       .lamina-frame { min-height: calc(100svh - 150px); }
       .bauble-label { display: none; }
       .surprise-big { font-size: clamp(24px, 4vw, 40px); }
-      .countdown-card { min-height: calc(100svh - 80px); }
+      .countdown-card { min-height: calc(100svh - 80px); max-height: calc(100svh - 80px); width: min(100%, 1220px); }
     }
 
     /* TV / large screens (projected) */
@@ -1728,8 +1730,8 @@
       .teaser-text { font-size: 22px; max-width: 720px; }
       .teaser-hint { font-size: 34px; }
       .btn-reveal { font-size: 13px; padding: 18px 34px; min-width: 280px; }
-      .countdown-stage { max-width: 1200px; }
-      .countdown-card { min-height: 72vh; }
+      .countdown-stage { max-width: 1360px; }
+      .countdown-card { width: min(100%, 1320px); min-height: min(72vh, 700px); max-height: calc(100svh - 72px); }
       .countdown-stage-title { font-size: clamp(42px, 3.5vw, 68px); }
       .countdown-number { font-size: clamp(180px, 20vw, 360px); }
       .countdown-number.final { font-size: clamp(72px, 8vw, 150px); }
@@ -1747,6 +1749,7 @@
     @media (min-width: 2200px) {
       .scene { width: min(100%, 1800px); }
       .gift-wrap, .christmas-lamina, .reveal, .countdown-stage { max-width: 1600px; }
+      .countdown-card { width: min(100%, 1560px); }
       .lamina-frame { min-height: 74vh; }
       .surprise-big { font-size: 104px; }
       .countdown-number { font-size: 380px; }
