@@ -1237,7 +1237,7 @@
       </div>
 
       <div class="song-player-hidden" aria-hidden="true">
-        <iframe id="lmSong" title="Luis Miguel - Será que no me amas" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        <audio id="lmSong" preload="auto" src="sera-que-no-me-amas.mp3"></audio>
       </div>
     </div>
   </div>
@@ -1288,11 +1288,40 @@
     let songStarted = false;
     let countdownTimer = null;
 
+    function primeLuisMiguelSong() {
+      if (!lmSong || songStarted) return;
+      // Desbloquea audio en un gesto del usuario (sin arruinar la sorpresa).
+      const wasMuted = lmSong.muted;
+      lmSong.muted = true;
+      const p = lmSong.play();
+      if (p && typeof p.then === 'function') {
+        p.then(() => {
+          lmSong.pause();
+          lmSong.currentTime = 0;
+          lmSong.muted = wasMuted;
+        }).catch(() => {
+          lmSong.muted = wasMuted;
+        });
+      } else {
+        try { lmSong.pause(); lmSong.currentTime = 0; } catch (e) {}
+        lmSong.muted = wasMuted;
+      }
+    }
+
     function playLuisMiguelSong() {
       if (songStarted || !lmSong) return;
       // Starts "Será que no me amas" (Luis Miguel) on reveal.
-      lmSong.src = 'https://www.youtube.com/embed/1fQ5nmgBIEI?autoplay=1&playsinline=1&rel=0&modestbranding=1&enablejsapi=1';
-      songStarted = true;
+      lmSong.muted = false;
+      lmSong.volume = 0.9;
+      const p = lmSong.play();
+      if (p && typeof p.then === 'function') {
+        p.then(() => { songStarted = true; }).catch(() => {
+          // Si el navegador bloquea el audio, se reintentará en el próximo clic.
+          songStarted = false;
+        });
+      } else {
+        songStarted = true;
+      }
     }
 
     function showTeaser() {
@@ -1372,11 +1401,15 @@
       countdownTimer = setTimeout(tick, 350);
     }
 
-    btnReveal.addEventListener('click', runCountdownReveal);
+    btnReveal.addEventListener('click', () => {
+      primeLuisMiguelSong();
+      runCountdownReveal();
+    });
     btnSkipCountdown.addEventListener('click', () => {
       // Click de usuario: inicia la canción y muestra la sorpresa de inmediato.
-      playLuisMiguelSong();
+      primeLuisMiguelSong();
       showFinalGift();
+      playLuisMiguelSong();
     });
 
     giftCard.addEventListener('click', openGift);
