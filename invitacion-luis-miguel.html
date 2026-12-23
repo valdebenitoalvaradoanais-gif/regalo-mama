@@ -82,11 +82,40 @@
     .scene {
       position: relative;
       z-index: 2;
-      width: min(100%, 1100px);
+      width: min(100%, 1200px);
       display: flex;
       flex-direction: column;
       align-items: center;
       margin-inline: auto;
+      padding-bottom: 10px;
+      min-height: 100%;
+    }
+
+    .stage { width: 100%; }
+    .stage-intro, .stage-teaser, .stage-countdown, .stage-reveal {
+      min-height: calc(100svh - 32px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      padding: 8px 0;
+    }
+    .stage-intro { display: flex; }
+    .stage-teaser.visible, .stage-countdown.visible, .stage-reveal.visible { display: flex; }
+
+    .intro-head {
+      width: min(100%, 980px);
+      text-align: center;
+      margin: 0 auto 8px;
+      flex: 0 0 auto;
+    }
+    .orientation-hint {
+      margin-top: -4px;
+      margin-bottom: 8px;
+      font-size: 11px;
+      color: #f3dfb1;
+      letter-spacing: 0.06em;
+      opacity: 0.95;
     }
 
     .eyebrow {
@@ -226,11 +255,11 @@
       position: relative;
       border-radius: 14px;
       overflow: hidden;
-      min-height: clamp(360px, 52svh, 680px);
-      padding: clamp(12px, 1.8vw, 22px) clamp(10px, 1.8vw, 20px) clamp(14px, 2vw, 24px);
+      min-height: clamp(280px, 46svh, 620px);
+      padding: clamp(10px, 1.6vw, 20px) clamp(10px, 1.6vw, 20px) clamp(12px, 1.8vw, 20px);
       background:
         linear-gradient(180deg, rgba(20,10,10,0.10), rgba(20,10,10,0.18)),
-        url('fondo-navidad-inicio.png') center/cover no-repeat;
+        url('fondo-navidad-inicio.png') center 58%/cover no-repeat;
       box-shadow: inset 0 0 0 1px rgba(255,235,190,0.18), 0 14px 30px rgba(0,0,0,0.25);
     }
     .lamina-frame::before {
@@ -736,13 +765,15 @@
     }
     .countdown-stage.visible { display: block; }
     .countdown-card {
-      min-height: clamp(360px, 60vh, 680px);
+      min-height: min(72svh, 680px);
+      width: min(100%, 860px);
+      margin: auto;
       background:
         radial-gradient(ellipse at top, rgba(212,168,83,0.16), rgba(212,168,83,0) 55%),
         linear-gradient(180deg, #5c1a1a 0%, #3f1212 55%, #2a0d0d 100%);
       color: #f9f3e8;
       border-radius: 14px;
-      padding: clamp(28px, 4vw, 52px) 28px;
+      padding: clamp(22px, 3.5vw, 52px) 24px;
       text-align: center;
       box-shadow:
         0 30px 90px rgba(0,0,0,0.5),
@@ -1399,34 +1430,110 @@
     }
 
     /* Responsive */
-    @media (max-width: 720px) {
-      .ticket-body {
-        grid-template-columns: 1fr;
-        padding: 28px 24px 24px;
-        gap: 22px;
-      }
-      .ticket-top { padding: 32px 24px 28px; }
-      .ticket-stub { padding: 0 24px 26px; }
-      .ticket-footer { padding: 14px 24px; }
-      .gift-card { padding: 38px 24px 32px; }
+    @media (max-width: 900px) {
+      body { padding: 10px 10px 16px; }
+      .stage-intro, .stage-teaser, .stage-countdown, .stage-reveal { min-height: calc(100svh - 20px); padding: 4px 0; }
+      .intro-head { margin-bottom: 6px; }
+      .main-title { font-size: clamp(30px, 8vw, 52px); }
+      .subtitle { font-size: 12px; line-height: 1.55; margin-bottom: 8px; }
+      .ticket-body { grid-template-columns: 1fr; padding: 22px 18px 18px; gap: 18px; }
+      .ticket-top { padding: 22px 18px 18px; }
+      .ticket-footer { padding: 12px 16px; }
       .gift-wrap { max-width: 100%; }
-      .teaser-card { padding: 36px 24px 30px; }
-      .countdown-card { min-height: 360px; padding: 34px 20px; }
+      .teaser-card { padding: 26px 18px 22px; width: min(100%, 640px); max-height: calc(100svh - 28px); }
+      .countdown-card { min-height: min(74svh, 560px); padding: 26px 16px; width: min(100%, 720px); }
       .message-block { padding-right: 0; }
-      .admit { transform: rotate(-2deg); }
-      .hero-photo { padding: 6px; margin-top: 20px; }
-      .christmas-lamina { padding: 16px 12px 12px; }
-      .lamina-frame { min-height: 460px; padding: 14px 10px 18px; background-position: center 60%; }
-      .surprise-big { font-size: clamp(32px, 9vw, 48px); line-height: 1; }
-      .surprise-small { font-size: 12px; letter-spacing: 0.12em; }
-      .garland-rope { height: 120px; top: -4px; }
-      .baubles-row { grid-template-columns: 1fr; gap: 4px; max-width: 280px; padding: 0 8px; }
-      .bauble:nth-child(1), .bauble:nth-child(2), .bauble:nth-child(3) { transform: none; margin-top: 0; }
-      .bauble:nth-child(1) .bauble-hanger .string,
-      .bauble:nth-child(2) .bauble-hanger .string,
-      .bauble:nth-child(3) .bauble-hanger .string { height: 18px; }
-      .bauble-ball { width: min(100%, 132px); }
-      .garland { gap: 10px; height: 36px; }
+      .hero-photo { padding: 6px; margin-top: 12px; max-width: 100%; }
+      .hero-photo img { max-height: 34svh; object-fit: cover; object-position: center top; }
+      .christmas-lamina { padding: 12px 10px 10px; margin: 4px auto 8px; }
+      .lamina-frame { min-height: min(56svh, 500px); padding: 10px 8px 12px; background-position: center 58%; }
+      .surprise-big { font-size: clamp(28px, 7.5vw, 44px); line-height: 1; }
+      .surprise-small { font-size: 11px; letter-spacing: 0.1em; }
+      .garland-rope { height: 108px; top: -4px; }
+      .baubles-row { grid-template-columns: repeat(3, minmax(0,1fr)); gap: 6px; max-width: 560px; padding: 0 4px; }
+      .bauble { max-width: 140px; }
+      .bauble:nth-child(1), .bauble:nth-child(3) { margin-top: 26px; transform: none; }
+      .bauble:nth-child(2) { margin-top: 4px; transform: none; }
+      .bauble:nth-child(1) .bauble-hanger .string, .bauble:nth-child(3) .bauble-hanger .string { height: 30px; }
+      .bauble:nth-child(2) .bauble-hanger .string { height: 18px; }
+      .bauble-ball { width: min(100%, 108px); padding: 6px; }
+      .bauble-label { font-size: 14px; margin-top: 6px; }
+      .garland { gap: 8px; height: 30px; }
+      .reveal .ticket { max-height: calc(100svh - 24px); }
+    }
+
+    @media (max-width: 520px) and (orientation: portrait) {
+      .photo-garland { padding-top: 8px; }
+      .garland-rope { height: 96px; top: -2px; }
+      .baubles-row { gap: 2px; }
+      .bauble:nth-child(1), .bauble:nth-child(3) { margin-top: 22px; }
+      .bauble:nth-child(2) { margin-top: 2px; }
+      .bauble-label { display: none; }
+      .lamina-title { font-size: clamp(22px, 6vw, 30px); }
+      .ticket-body { grid-template-columns: 1fr; }
+      .artist-name { font-size: clamp(48px, 14vw, 72px); }
+      .intro-head .subtitle { display: none; }
+      .intro-head .festive-line { margin-bottom: 4px; }
+      .lamina-frame { min-height: min(58svh, 460px); }
+      .bauble { max-width: 104px; }
+      .bauble-ball { width: min(100%, 88px); padding: 5px; }
+      .bauble-label { font-size: 13px; }
+      .surprise-big { font-size: clamp(26px, 8vw, 40px); }
+      .open-hint { font-size: 9px; gap: 8px; }
+    }
+
+    @media (orientation: landscape) and (max-height: 520px) {
+      .orientation-hint { display: none; }
+      body { padding: 6px 10px 8px; }
+      .stage-intro, .stage-teaser, .stage-countdown, .stage-reveal { min-height: calc(100svh - 12px); padding: 2px 0; }
+      .intro-head { margin-bottom: 2px; }
+      .eyebrow { margin-bottom: 3px; font-size: 9px; }
+      .main-title { font-size: clamp(24px, 4.2vw, 40px); margin-bottom: 2px; }
+      .main-title em { margin-top: 2px; }
+      .subtitle { display: none; }
+      .festive-line { margin-bottom: 4px; font-size: 11px; }
+      .garland { height: 24px; margin-bottom: 2px; }
+      .christmas-lamina { padding: 8px; margin: 2px auto 0; }
+      .lamina-top { margin-bottom: 4px; }
+      .lamina-kicker { margin-bottom: 2px; font-size: 8px; }
+      .lamina-title { font-size: clamp(20px, 2.8vw, 32px); }
+      .lamina-frame { min-height: calc(100svh - 150px); padding: 8px 8px 8px; background-position: center 56%; }
+      .photo-garland { margin-top: 2px; padding-top: 10px; }
+      .garland-rope { height: 100px; top: -8px; }
+      .baubles-row { grid-template-columns: repeat(3, minmax(0,1fr)); max-width: 620px; gap: 8px; }
+      .bauble { max-width: 120px; }
+      .bauble:nth-child(1), .bauble:nth-child(3) { margin-top: 28px; }
+      .bauble:nth-child(2) { margin-top: 4px; }
+      .bauble:nth-child(1) .bauble-hanger .string, .bauble:nth-child(3) .bauble-hanger .string { height: 36px; }
+      .bauble:nth-child(2) .bauble-hanger .string { height: 20px; }
+      .bauble-ball { width: min(100%, 96px); padding: 5px; }
+      .bauble-label { font-size: 13px; margin-top: 4px; }
+      .surprise-cta { margin-top: 2px; padding: 2px 6px 0; }
+      .surprise-big { font-size: clamp(22px, 3.6vw, 38px); margin-bottom: 2px; }
+      .surprise-small { font-size: 10px; margin-bottom: 4px; }
+      .seal { width: 52px; height: 52px; }
+      .seal svg { width: 28px; height: 28px; }
+      .open-hint { padding-top: 6px; font-size: 8px; }
+      .teaser-card { max-height: calc(100svh - 18px); padding: 16px 16px; width: min(100%, 760px); }
+      .teaser-title { font-size: 32px; margin-bottom: 8px; }
+      .teaser-text { font-size: 13px; line-height: 1.45; }
+      .teaser-hint { margin: 10px 0 12px; font-size: 20px; }
+      .countdown-card { min-height: calc(100svh - 18px); width: min(100%, 900px); padding: 16px 16px; }
+      .countdown-number { font-size: clamp(90px, 20vw, 210px); margin: 4px 0; }
+      .reveal { max-width: 1180px; }
+      .reveal .ticket { max-height: calc(100svh - 18px); }
+      .ticket-top { padding: 16px 18px 12px; }
+      .artist-name { font-size: clamp(40px, 6.5vw, 72px); }
+      .ticket-tagline { font-size: 17px; margin-bottom: 8px; }
+      .hero-photo { margin-top: 8px; max-width: 520px; margin-left:auto; margin-right:auto; }
+      .hero-photo img { max-height: 32svh; object-fit: cover; object-position: center 20%; }
+      .hero-photo-caption { display: none; }
+      .ticket-body { grid-template-columns: 1fr 1fr; gap: 10px 18px; padding: 14px 18px; }
+      .personal-message { font-size: 17px; line-height: 1.35; }
+      .detail-value { font-size: 20px; }
+      .detail-value.small { font-size: 18px; }
+      .actions { margin-top: 8px; }
+      .btn { padding: 11px 18px; }
     }
 
     @media (max-width: 420px) {
@@ -1557,20 +1664,23 @@
   <div id="snow" aria-hidden="true"></div>
 
   <div class="scene">
-    <div class="garland" aria-hidden="true">
-      <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
-    </div>
-    <p class="eyebrow">Una sorpresa de Navidad</p>
-    <h1 class="main-title">
-      Feliz Navidad, Mamá
-      <em>tengo un regalo para ti...</em>
-    </h1>
-    <div class="festive-line" aria-hidden="true">
-      <span>✦</span><span class="dot"></span><span>Una sorpresa te espera</span><span class="dot"></span><span>✦</span>
-    </div>
-    <p class="subtitle">Esta Navidad preparé algo muy especial para ti, con todo mi cariño y una sorpresa que espero te haga muy feliz.</p>
+    <div class="gift-wrap stage stage-intro" id="giftWrap">
+      <div class="intro-head">
+        <div class="garland" aria-hidden="true">
+          <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+        </div>
+        <p class="eyebrow">Una sorpresa de Navidad</p>
+        <h1 class="main-title">
+          Feliz Navidad, Mamá
+          <em>tengo un regalo para ti...</em>
+        </h1>
+        <div class="festive-line" aria-hidden="true">
+          <span>✦</span><span class="dot"></span><span>Una sorpresa te espera</span><span class="dot"></span><span>✦</span>
+        </div>
+        <p class="subtitle">Esta Navidad preparé algo muy especial para ti. Gira tu celular en horizontal para verlo mejor.</p>
+        <p class="orientation-hint">Tip: en horizontal se ve completa cada lámina ✨</p>
+      </div>
 
-    <div class="gift-wrap" id="giftWrap">
       <section class="christmas-lamina gift-lamina" id="giftCard" role="button" tabindex="0" aria-label="Abrir el regalo" aria-expanded="false">
         <div class="lamina-top">
           <p class="lamina-kicker">Una sorpresa navideña para ti</p>
@@ -1671,7 +1781,7 @@
       </section>
     </div>
 
-    <div class="teaser" id="teaser" aria-hidden="true">
+    <div class="teaser stage stage-teaser" id="teaser" aria-hidden="true">
       <div class="teaser-card">
         <span class="teaser-icon" aria-hidden="true">✦</span>
         <p class="teaser-kicker">Un momento de suspenso...</p>
@@ -1684,7 +1794,7 @@
       </div>
     </div>
 
-    <div class="countdown-stage" id="countdownStage" aria-hidden="true">
+    <div class="countdown-stage stage stage-countdown" id="countdownStage" aria-hidden="true">
       <div class="countdown-card">
         <p class="countdown-stage-kicker">Prepárate...</p>
         <h2 class="countdown-stage-title">Tu sorpresa se revela en</h2>
@@ -1694,7 +1804,7 @@
       </div>
     </div>
 
-    <div class="reveal" id="reveal">
+    <div class="reveal stage stage-reveal" id="reveal">
       <div class="ticket" id="ticket">
         <div class="ticket-top">
           <div class="ticket-hero">
