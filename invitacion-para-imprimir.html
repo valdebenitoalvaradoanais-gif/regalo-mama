@@ -3,15 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Invitación para imprimir - Luis Miguel</title>
+  <title>Regalo Sorpresa de Navidad - Para Imprimir</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --wine: #5c1a1a;
-      --gold: #b8892e;
-      --gold-soft: #e8d3a0;
+      --wine: #6b1f1f;
+      --wine-dark: #4a1414;
+      --gold: #c79a3b;
+      --gold-soft: #efdcae;
+      --green: #2f6b4f;
       --paper: #fbf7f1;
       --ink: #2b1d1b;
       --muted: #6a5a55;
@@ -27,7 +29,7 @@
       print-color-adjust: exact;
     }
     .page {
-      width: min(100%, 900px);
+      width: min(100%, 920px);
       margin: 0 auto;
       background: var(--paper);
       border: 1px solid #dccda8;
@@ -43,95 +45,145 @@
       border: 1px solid rgba(184, 137, 46, 0.55);
       pointer-events: none;
     }
+    .corner {
+      position: absolute;
+      width: 90px;
+      height: 90px;
+      z-index: 2;
+      opacity: 0.9;
+      pointer-events: none;
+    }
+    .corner.tl { top: 18px; left: 18px; }
+    .corner.tr { top: 18px; right: 18px; transform: scaleX(-1); }
+    .corner.bl { bottom: 18px; left: 18px; transform: scaleY(-1); }
+    .corner.br { bottom: 18px; right: 18px; transform: scale(-1); }
+    .corner svg { width: 100%; height: 100%; display: block; }
+
     .inner {
       position: relative;
       z-index: 1;
-      padding: 24px 24px 18px;
+      padding: 28px 24px 20px;
       border: 1px solid rgba(184, 137, 46, 0.18);
       background:
-        radial-gradient(ellipse at top, rgba(232, 211, 160, 0.28), rgba(232,211,160,0) 55%),
+        radial-gradient(ellipse at top, rgba(232, 211, 160, 0.30), rgba(232,211,160,0) 55%),
         linear-gradient(180deg, #fffdf9 0%, #fbf6ee 100%);
     }
     .top {
       text-align: center;
-      padding: 10px 10px 18px;
+      padding: 8px 10px 20px;
       border-bottom: 1px solid rgba(184,137,46,0.35);
+      position: relative;
     }
+    .garland {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin: 0 auto 14px;
+      flex-wrap: wrap;
+    }
+    .garland span {
+      width: 10px; height: 10px; border-radius: 50%;
+      box-shadow: 0 0 0 2px rgba(255,255,255,0.35) inset;
+    }
+    .garland span:nth-child(4n+1){ background:#d35a5a; }
+    .garland span:nth-child(4n+2){ background:#e2bf63; }
+    .garland span:nth-child(4n+3){ background:#5da87a; }
+    .garland span:nth-child(4n){ background:#d89a4a; }
+
     .eyebrow {
       font-size: 11px;
       letter-spacing: 0.32em;
       text-transform: uppercase;
       color: #8a6530;
-      font-weight: 600;
+      font-weight: 700;
       margin: 0 0 14px;
     }
     h1 {
       margin: 0;
       font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: clamp(40px, 6vw, 72px);
+      font-size: clamp(42px, 6.5vw, 76px);
       line-height: 0.95;
       color: var(--wine);
       font-weight: 700;
+      text-wrap: balance;
     }
-    h1 span {
+    h1 .script {
       display: block;
-      font-size: 0.42em;
+      font-size: 0.44em;
       margin-top: 14px;
       color: #7a5a2a;
       font-family: 'Montserrat', sans-serif;
-      letter-spacing: 0.22em;
+      letter-spacing: 0.20em;
       text-transform: uppercase;
       font-weight: 500;
     }
     .intro {
       margin: 20px auto 0;
-      max-width: 620px;
+      max-width: 640px;
       font-size: 15px;
       line-height: 1.9;
       color: #4f3f3b;
     }
+    .intro strong { color: #6b2a2a; }
+
     .content {
       display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
+      grid-template-columns: 1.15fr 0.85fr;
       gap: 28px;
       align-items: center;
-      padding: 28px 6px 10px;
+      padding: 28px 6px 8px;
     }
     .label {
       font-size: 10px;
       letter-spacing: 0.24em;
       text-transform: uppercase;
       color: #8a6530;
-      font-weight: 600;
+      font-weight: 700;
       margin-bottom: 10px;
       display: block;
     }
     .message {
       font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 30px;
-      line-height: 1.55;
+      font-size: 32px;
+      line-height: 1.5;
       color: #3b2624;
-      margin: 0 0 22px;
+      margin: 0 0 20px;
+      text-wrap: balance;
     }
     .message em { color: #7a3430; font-style: italic; }
+    .mystery-box {
+      margin: 0 0 22px;
+      padding: 16px 18px;
+      border: 1px solid rgba(184,137,46,0.28);
+      background: linear-gradient(180deg, rgba(255,250,242,0.9), rgba(249,242,227,0.9));
+      border-radius: 6px;
+    }
+    .mystery-box p {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.85;
+      color: #5a4540;
+    }
     .details {
       display: grid;
-      gap: 12px;
+      gap: 10px;
       max-width: 520px;
     }
     .detail {
       padding: 10px 0;
       border-bottom: 1px dashed rgba(138,101,48,0.35);
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 10px;
+      align-items: baseline;
     }
     .detail:last-child { border-bottom: none; }
     .detail .k {
-      display: block;
       font-size: 9px;
       letter-spacing: 0.2em;
       text-transform: uppercase;
       color: #7d675c;
-      margin-bottom: 4px;
-      font-weight: 600;
+      font-weight: 700;
     }
     .detail .v {
       font-family: 'Cormorant Garamond', Georgia, serif;
@@ -140,19 +192,48 @@
       line-height: 1.2;
       font-weight: 600;
     }
+
     .qr-panel {
       text-align: center;
-      padding: 22px 18px;
-      border: 1px solid rgba(184,137,46,0.35);
-      background: #fffaf2;
-      border-radius: 8px;
+      padding: 24px 18px 20px;
+      border: 1px solid rgba(184,137,46,0.40);
+      background: linear-gradient(180deg, #fffaf2, #f8f0df);
+      border-radius: 10px;
+      position: relative;
     }
+    .qr-panel::before {
+      content: '✦';
+      position: absolute;
+      top: 10px; left: 14px;
+      color: rgba(199,154,59,0.7);
+      font-size: 14px;
+    }
+    .qr-panel::after {
+      content: '✦';
+      position: absolute;
+      top: 10px; right: 14px;
+      color: rgba(199,154,59,0.7);
+      font-size: 14px;
+    }
+    .gift-icon {
+      width: 52px;
+      height: 52px;
+      margin: 0 auto 10px;
+      border-radius: 50%;
+      background: linear-gradient(180deg, #f3df9a, #d2a445);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.08);
+      color: #6e4a11;
+    }
+    .gift-icon svg { width: 28px; height: 28px; display: block; }
     .qr-panel h2 {
       margin: 0 0 8px;
       font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 30px;
+      font-size: 34px;
       color: var(--wine);
-      font-weight: 600;
+      font-weight: 700;
+      line-height: 1.05;
     }
     .qr-panel p {
       margin: 0 0 16px;
@@ -164,9 +245,10 @@
       display: inline-block;
       padding: 12px;
       background: #fff;
-      border: 1px solid #d8c79c;
-      border-radius: 6px;
+      border: 2px solid #d8c79c;
+      border-radius: 8px;
       box-shadow: 0 8px 18px rgba(0,0,0,0.06);
+      position: relative;
     }
     .qr-frame img {
       width: 220px;
@@ -175,15 +257,15 @@
     }
     .scan {
       margin-top: 14px;
-      font-size: 10px;
-      letter-spacing: 0.18em;
+      font-size: 11px;
+      letter-spacing: 0.2em;
       text-transform: uppercase;
-      color: #7a5a3a;
-      font-weight: 700;
+      color: #7a4a2a;
+      font-weight: 800;
     }
     .url {
       margin-top: 10px;
-      font-size: 11px;
+      font-size: 10px;
       line-height: 1.6;
       color: #6a5a55;
       word-break: break-word;
@@ -204,7 +286,7 @@
     }
     .footer strong { color: var(--wine); }
     .actions {
-      width: min(100%, 900px);
+      width: min(100%, 920px);
       margin: 16px auto 0;
       display: flex;
       gap: 12px;
@@ -226,7 +308,7 @@
     }
     .btn.primary { background: #d8b25a; color: #3a240c; }
     .hint {
-      width: min(100%, 900px);
+      width: min(100%, 920px);
       margin: 10px auto 0;
       text-align: center;
       font-size: 12px;
@@ -236,7 +318,8 @@
     @media (max-width: 800px) {
       .content { grid-template-columns: 1fr; }
       .qr-panel { max-width: 420px; margin: 0 auto; width: 100%; }
-      .message { font-size: 26px; }
+      .message { font-size: 28px; }
+      .detail { grid-template-columns: 1fr; gap: 2px; }
     }
     @media print {
       body { background: white; padding: 0; }
@@ -250,59 +333,91 @@
 </head>
 <body>
   <div class="page">
+    <div class="corner tl" aria-hidden="true">
+      <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M10 10H70" stroke="#C79A3B" stroke-width="2"/>
+        <path d="M10 10V70" stroke="#C79A3B" stroke-width="2"/>
+        <path d="M22 22C35 18 46 24 52 36C40 40 30 35 22 22Z" fill="#2F6B4F"/>
+        <path d="M22 22C26 35 35 45 48 52C44 39 36 29 22 22Z" fill="#4E8D67"/>
+        <circle cx="52" cy="52" r="4" fill="#D35A5A"/>
+        <circle cx="62" cy="40" r="3" fill="#D8B25A"/>
+        <circle cx="40" cy="62" r="3" fill="#D8B25A"/>
+        <path d="M18 78L22 70L26 78L34 80L28 86L30 94L22 89L14 94L16 86L10 80L18 78Z" fill="#E7C96A"/>
+      </svg>
+    </div>
+    <div class="corner tr" aria-hidden="true"><svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 10H70" stroke="#C79A3B" stroke-width="2"/><path d="M10 10V70" stroke="#C79A3B" stroke-width="2"/><path d="M22 22C35 18 46 24 52 36C40 40 30 35 22 22Z" fill="#2F6B4F"/><path d="M22 22C26 35 35 45 48 52C44 39 36 29 22 22Z" fill="#4E8D67"/><circle cx="52" cy="52" r="4" fill="#D35A5A"/><circle cx="62" cy="40" r="3" fill="#D8B25A"/><circle cx="40" cy="62" r="3" fill="#D8B25A"/><path d="M18 78L22 70L26 78L34 80L28 86L30 94L22 89L14 94L16 86L10 80L18 78Z" fill="#E7C96A"/></svg></div>
+    <div class="corner bl" aria-hidden="true"><svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 10H70" stroke="#C79A3B" stroke-width="2"/><path d="M10 10V70" stroke="#C79A3B" stroke-width="2"/><path d="M22 22C35 18 46 24 52 36C40 40 30 35 22 22Z" fill="#2F6B4F"/><path d="M22 22C26 35 35 45 48 52C44 39 36 29 22 22Z" fill="#4E8D67"/><circle cx="52" cy="52" r="4" fill="#D35A5A"/><circle cx="62" cy="40" r="3" fill="#D8B25A"/><circle cx="40" cy="62" r="3" fill="#D8B25A"/><path d="M18 78L22 70L26 78L34 80L28 86L30 94L22 89L14 94L16 86L10 80L18 78Z" fill="#E7C96A"/></svg></div>
+    <div class="corner br" aria-hidden="true"><svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 10H70" stroke="#C79A3B" stroke-width="2"/><path d="M10 10V70" stroke="#C79A3B" stroke-width="2"/><path d="M22 22C35 18 46 24 52 36C40 40 30 35 22 22Z" fill="#2F6B4F"/><path d="M22 22C26 35 35 45 48 52C44 39 36 29 22 22Z" fill="#4E8D67"/><circle cx="52" cy="52" r="4" fill="#D35A5A"/><circle cx="62" cy="40" r="3" fill="#D8B25A"/><circle cx="40" cy="62" r="3" fill="#D8B25A"/><path d="M18 78L22 70L26 78L34 80L28 86L30 94L22 89L14 94L16 86L10 80L18 78Z" fill="#E7C96A"/></svg></div>
+
     <div class="inner">
       <header class="top">
-        <p class="eyebrow">Feliz Navidad • Regalo Especial</p>
+        <div class="garland" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <p class="eyebrow">Feliz Navidad • Un regalo sorpresa</p>
         <h1>
-          Luis Miguel
-          <span>Una invitación para ti, mamá</span>
+          Mamá, tienes una sorpresa
+          <span class="script">Escanea el código para descubrirla</span>
         </h1>
-        <p class="intro">Hay una sorpresa muy especial preparada para ti. Escanea el código QR para abrir tu invitación y descubrir este regalo.</p>
+        <p class="intro">Esta Navidad preparé algo muy especial para ti. <strong>Tu regalo es una sorpresa</strong>, así que no te lo contaré aquí... solo escanea el código QR con tu celular.</p>
       </header>
 
       <main class="content">
         <section>
-          <span class="label">Para mamá</span>
-          <p class="message">Esta Navidad te regalo una noche inolvidable para ver a <em>Luis Miguel</em> en concierto.</p>
+          <span class="label">Para la mejor mamá</span>
+          <p class="message">Una noche mágica te está esperando esta Navidad... <em>y la sorpresa la descubrirás al escanear.</em></p>
+
+          <div class="mystery-box">
+            <p>🎄 Pista: prepárate para una experiencia inolvidable, llena de música, emoción y una sonrisa enorme.</p>
+          </div>
 
           <div class="details">
+            <div class="detail">
+              <span class="k">Sorpresa</span>
+              <div class="v">Se revela en el QR</div>
+            </div>
             <div class="detail">
               <span class="k">Fecha</span>
               <div class="v">18 de diciembre del 2027</div>
             </div>
             <div class="detail">
-              <span class="k">Hora</span>
-              <div class="v">Por confirmar</div>
-            </div>
-            <div class="detail">
-              <span class="k">Recinto</span>
+              <span class="k">Lugar</span>
               <div class="v">Estadio Nacional</div>
             </div>
           </div>
         </section>
 
         <aside class="qr-panel">
-          <h2>Abre tu invitación</h2>
-          <p>Escanea este código con la cámara de tu celular para ver la invitación digital.</p>
-          <div class="qr-frame">
-            <img src="qr-invitacion.png" alt="Código QR para abrir la invitación">
+          <div class="gift-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M20 7h-2.2A2.8 2.8 0 0 0 12 4.6 2.8 2.8 0 0 0 6.2 7H4a1 1 0 0 0-1 1v3h18V8a1 1 0 0 0-1-1Z" fill="#8b5a16"/>
+              <path d="M3 11h18v8a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-8Z" fill="#a86a1a"/>
+              <path d="M11 7h2v13h-2V7Z" fill="#f0d78c"/>
+              <path d="M3 11h18v2H3v-2Z" fill="#f0d78c"/>
+              <path d="M12 7c-1.8 0-3.2-1-3.2-2.2S10.2 2.6 12 2.6c.9 1 1.7 2.1 2 3.1.3-1 .9-2.1 1.8-3.1 1.8 0 3.2 1 3.2 2.2S16.6 7 14.8 7H12Z" fill="#f3dea0"/>
+            </svg>
           </div>
-          <div class="scan">Escanéame</div>
+          <h2>Descubre tu sorpresa</h2>
+          <p>Apunta la cámara de tu celular al código QR para abrir tu regalo navideño.</p>
+          <div class="qr-frame">
+            <img src="qr-invitacion.png" alt="Código QR para descubrir la sorpresa">
+          </div>
+          <div class="scan">Escanea aquí ✨</div>
           <div class="url">https://valdebenitoalvaradoanais-gif.github.io/regalo-mama/</div>
         </aside>
       </main>
 
       <footer class="footer">
         <div><strong>Con todo mi cariño</strong></div>
-        <div>Feliz Navidad</div>
+        <div>Feliz Navidad 🎄</div>
       </footer>
     </div>
   </div>
 
   <div class="actions">
     <button class="btn primary" onclick="window.print()">Imprimir / Guardar PDF</button>
-    <a class="btn" href="https://valdebenitoalvaradoanais-gif.github.io/regalo-mama/" target="_blank" rel="noopener noreferrer">Abrir invitación</a>
+    <a class="btn" href="https://valdebenitoalvaradoanais-gif.github.io/regalo-mama/" target="_blank" rel="noopener noreferrer">Ver sorpresa</a>
   </div>
-  <p class="hint">Sugerencia: al imprimir, selecciona tamaño A4 o Carta y activa “Gráficos de fondo” si quieres conservar mejor los tonos.</p>
+  <p class="hint">Sugerencia: al imprimir, selecciona tamaño A4 o Carta y activa “Gráficos de fondo” para conservar los colores navideños.</p>
 </body>
 </html>
