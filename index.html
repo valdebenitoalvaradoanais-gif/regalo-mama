@@ -267,49 +267,50 @@
     }
     .garland-rope {
       position: absolute;
-      top: 0;
-      left: 2%;
-      width: 96%;
-      height: 150px;
+      top: -6px;
+      left: 1%;
+      width: 98%;
+      height: 170px;
       z-index: 1;
       pointer-events: none;
       filter: drop-shadow(0 2px 2px rgba(0,0,0,0.25));
     }
     .garland-rope path {
       fill: none;
-      stroke: #6d8b57;
-      stroke-width: 5;
+      stroke: #5f8a55;
+      stroke-width: 5.5;
       stroke-linecap: round;
     }
-    .garland-rope path:last-child {
-      stroke: #88aa6a;
-      stroke-width: 2.5;
-      opacity: 0.9;
+    .garland-rope path.garland-inner {
+      stroke: #93b774;
+      stroke-width: 2.8;
+      opacity: 0.95;
     }
+    .garland-lights circle { opacity: 0.95; }
 
     .baubles-row {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
+      gap: 16px;
       align-items: start;
       justify-items: center;
       margin: 0 auto;
       max-width: 760px;
       position: relative;
       z-index: 3;
-      padding: 0 20px;
+      padding: 0 18px;
     }
     .bauble {
       width: 100%;
-      max-width: 170px;
+      max-width: 160px;
       display: flex;
       flex-direction: column;
       align-items: center;
       position: relative;
     }
-    .bauble:nth-child(1) { margin-top: 34px; transform: rotate(-4deg); }
-    .bauble:nth-child(2) { margin-top: 6px; transform: rotate(1deg); }
-    .bauble:nth-child(3) { margin-top: 42px; transform: rotate(4deg); }
+    .bauble:nth-child(1) { margin-top: 52px; transform: rotate(-5deg); }
+    .bauble:nth-child(2) { margin-top: 14px; transform: rotate(1.5deg); }
+    .bauble:nth-child(3) { margin-top: 58px; transform: rotate(5deg); }
 
     .bauble-hanger {
       display: flex;
@@ -320,11 +321,13 @@
     }
     .bauble-hanger .string {
       width: 2px;
-      height: 34px;
-      background: linear-gradient(to bottom, rgba(240,215,140,0.2), rgba(240,215,140,0.95));
+      height: 56px;
+      background: linear-gradient(to bottom, rgba(240,215,140,0.15), rgba(240,215,140,0.95));
       box-shadow: 0 0 2px rgba(255,255,255,0.2);
     }
-    .bauble:nth-child(2) .bauble-hanger .string { height: 24px; }
+    .bauble:nth-child(2) .bauble-hanger .string { height: 34px; }
+    .bauble:nth-child(1) .bauble-hanger .string,
+    .bauble:nth-child(3) .bauble-hanger .string { height: 62px; }
     .bauble-hanger .cap {
       width: 34px;
       height: 14px;
@@ -1397,12 +1400,14 @@
       .admit { transform: rotate(-2deg); }
       .hero-photo { padding: 6px; margin-top: 20px; }
       .christmas-lamina { padding: 16px 12px 12px; }
-      .lamina-frame { min-height: 420px; padding: 14px 10px 16px; background-position: center 60%; }
-      .garland-rope { height: 110px; }
-      .baubles-row { grid-template-columns: 1fr; gap: 6px; max-width: 300px; padding: 0 8px; }
+      .lamina-frame { min-height: 430px; padding: 14px 10px 16px; background-position: center 60%; }
+      .garland-rope { height: 120px; top: -4px; }
+      .baubles-row { grid-template-columns: 1fr; gap: 4px; max-width: 280px; padding: 0 8px; }
       .bauble:nth-child(1), .bauble:nth-child(2), .bauble:nth-child(3) { transform: none; margin-top: 0; }
-      .bauble-hanger .string { height: 18px; }
-      .bauble-ball { width: min(100%, 140px); }
+      .bauble:nth-child(1) .bauble-hanger .string,
+      .bauble:nth-child(2) .bauble-hanger .string,
+      .bauble:nth-child(3) .bauble-hanger .string { height: 18px; }
+      .bauble-ball { width: min(100%, 132px); }
       .garland { gap: 10px; height: 36px; }
     }
 
@@ -1455,8 +1460,25 @@
 
             <div class="photo-garland" aria-label="Fotos en bolitas navideñas">
               <svg class="garland-rope" viewBox="0 0 1000 180" preserveAspectRatio="none" aria-hidden="true">
-                <path d="M0,30 C130,120 260,120 390,75 S650,10 760,65 S930,140 1000,60" />
-                <path d="M0,20 C150,110 280,105 420,60 S680,5 800,58 S940,120 1000,45" />
+                <defs>
+                  <filter id="glowMini" x="-10%" y="-30%" width="120%" height="160%">
+                    <feGaussianBlur stdDeviation="1.5" result="b"/>
+                    <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+                  </filter>
+                </defs>
+                <path d="M0,28 C130,118 260,120 400,74 S650,8 760,62 S930,138 1000,58" />
+                <path class="garland-inner" d="M0,20 C150,108 280,106 420,60 S680,4 800,56 S940,122 1000,46" />
+                <g class="garland-lights" filter="url(#glowMini)">
+                  <circle cx="120" cy="92" r="4" fill="#ffd978"/>
+                  <circle cx="210" cy="112" r="4" fill="#ffb0b0"/>
+                  <circle cx="320" cy="108" r="4" fill="#b9e9c6"/>
+                  <circle cx="430" cy="78" r="4" fill="#ffd978"/>
+                  <circle cx="540" cy="40" r="4" fill="#ffb0b0"/>
+                  <circle cx="640" cy="28" r="4" fill="#b9e9c6"/>
+                  <circle cx="740" cy="56" r="4" fill="#ffd978"/>
+                  <circle cx="840" cy="104" r="4" fill="#ffb0b0"/>
+                  <circle cx="930" cy="92" r="4" fill="#b9e9c6"/>
+                </g>
               </svg>
 
               <div class="baubles-row">
