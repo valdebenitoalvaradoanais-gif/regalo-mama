@@ -81,11 +81,11 @@
     .scene {
       position: relative;
       z-index: 2;
-      width: 100%;
-      max-width: 860px;
+      width: min(100%, 1100px);
       display: flex;
       flex-direction: column;
       align-items: center;
+      margin-inline: auto;
     }
 
     .eyebrow {
@@ -101,7 +101,7 @@
 
     .main-title {
       font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: clamp(38px, 7vw, 72px);
+      font-size: clamp(40px, 6.2vw, 84px);
       font-weight: 600;
       line-height: 1.05;
       text-align: center;
@@ -180,9 +180,9 @@
     @keyframes twinkle { from { opacity:.45; transform:scale(.88);} to { opacity:1; transform:scale(1);} }
 
     .christmas-lamina {
-      width: min(100%, 940px);
+      width: min(100%, 1040px);
       margin: 8px auto 28px;
-      padding: 20px 18px 16px;
+      padding: clamp(16px, 2vw, 26px);
       border-radius: 18px;
       background: linear-gradient(180deg, rgba(60, 18, 18, 0.55), rgba(20, 10, 10, 0.45));
       border: 1px solid rgba(212,168,83,0.35);
@@ -225,8 +225,8 @@
       position: relative;
       border-radius: 14px;
       overflow: hidden;
-      min-height: 560px;
-      padding: 18px 18px 28px;
+      min-height: clamp(420px, 62vh, 760px);
+      padding: clamp(14px, 2vw, 24px) clamp(12px, 2vw, 24px) clamp(18px, 2.5vw, 30px);
       background:
         linear-gradient(180deg, rgba(20,10,10,0.10), rgba(20,10,10,0.18)),
         url('fondo-navidad-inicio.png') center/cover no-repeat;
@@ -413,7 +413,7 @@
     }
     .surprise-big {
       font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: clamp(34px, 6vw, 62px);
+      font-size: clamp(36px, 5.6vw, 74px);
       line-height: 0.98;
       color: #fff4d6;
       font-weight: 700;
@@ -446,7 +446,7 @@
     .gift-wrap {
       perspective: 1200px;
       width: 100%;
-      max-width: 960px;
+      max-width: 1100px;
       margin: 0 auto 10px;
     }
 
@@ -735,13 +735,13 @@
     }
     .countdown-stage.visible { display: block; }
     .countdown-card {
-      min-height: 420px;
+      min-height: clamp(360px, 60vh, 680px);
       background:
         radial-gradient(ellipse at top, rgba(212,168,83,0.16), rgba(212,168,83,0) 55%),
         linear-gradient(180deg, #5c1a1a 0%, #3f1212 55%, #2a0d0d 100%);
       color: #f9f3e8;
       border-radius: 14px;
-      padding: 44px 28px;
+      padding: clamp(28px, 4vw, 52px) 28px;
       text-align: center;
       box-shadow:
         0 30px 90px rgba(0,0,0,0.5),
@@ -1442,6 +1442,63 @@
       .gift-wrap { display: none !important; }
       .ticket { box-shadow: none; border: 1px solid #ccc; }
       .perforation .notch { background: #fff; box-shadow: none; }
+    }
+
+    /* TV / large screens (projected) */
+    @media (min-width: 1400px) {
+      body { padding: 36px 32px 56px; }
+      .scene { width: min(100%, 1500px); }
+      .eyebrow { font-size: 14px; margin-bottom: 22px; }
+      .subtitle { font-size: 18px; max-width: 760px; margin-bottom: 28px; }
+      .festive-line { font-size: 18px; margin-bottom: 18px; }
+      .gift-wrap { max-width: 1400px; }
+      .christmas-lamina { width: min(100%, 1360px); padding: 28px; }
+      .lamina-kicker { font-size: 12px; }
+      .lamina-title { font-size: clamp(42px, 3.2vw, 62px); }
+      .lamina-frame { min-height: 72vh; padding: 28px 28px 34px; }
+      .garland-rope { height: 210px; top: -10px; }
+      .baubles-row { max-width: 980px; gap: 24px; }
+      .bauble { max-width: 210px; }
+      .bauble-ball { width: min(100%, 190px); padding: 10px; }
+      .bauble:nth-child(1), .bauble:nth-child(3) { margin-top: 72px; }
+      .bauble:nth-child(2) { margin-top: 18px; }
+      .bauble:nth-child(1) .bauble-hanger .string,
+      .bauble:nth-child(3) .bauble-hanger .string { height: 78px; }
+      .bauble:nth-child(2) .bauble-hanger .string { height: 42px; }
+      .bauble-label { font-size: 24px; }
+      .surprise-big { font-size: clamp(56px, 4.8vw, 92px); }
+      .surprise-small { font-size: 22px; margin-bottom: 16px; }
+      .seal { width: 98px; height: 98px; }
+      .seal svg { width: 52px; height: 52px; }
+      .open-hint { font-size: 13px; }
+      .teaser { max-width: 760px; }
+      .teaser-card { padding: 52px 44px 42px; }
+      .teaser-text { font-size: 20px; max-width: 520px; }
+      .teaser-hint { font-size: 32px; }
+      .btn-reveal { font-size: 13px; padding: 18px 34px; min-width: 280px; }
+      .countdown-stage { max-width: 1200px; }
+      .countdown-card { min-height: 72vh; }
+      .countdown-stage-title { font-size: clamp(42px, 3.5vw, 68px); }
+      .countdown-number { font-size: clamp(180px, 20vw, 360px); }
+      .countdown-number.final { font-size: clamp(72px, 8vw, 150px); }
+      .reveal { max-width: 1280px; }
+      .ticket-top { padding: 48px 54px 40px; }
+      .artist-name { font-size: clamp(76px, 7vw, 132px); }
+      .ticket-tagline { font-size: 30px; }
+      .ticket-body { padding: 40px 54px 34px; gap: 34px 48px; }
+      .personal-message { font-size: 34px; line-height: 1.6; }
+      .detail-value { font-size: 30px; }
+      .detail-value.small { font-size: 24px; }
+      .btn { font-size: 13px; padding: 16px 30px; }
+    }
+
+    @media (min-width: 2200px) {
+      .scene { width: min(100%, 1800px); }
+      .gift-wrap, .christmas-lamina, .reveal, .countdown-stage { max-width: 1600px; }
+      .lamina-frame { min-height: 74vh; }
+      .surprise-big { font-size: 104px; }
+      .countdown-number { font-size: 380px; }
+      .personal-message { font-size: 40px; }
     }
   </style>
 </head>
