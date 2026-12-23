@@ -412,12 +412,38 @@
     }
     .intro-note span { color: #f2d98a; }
 
+    .lamina-cta {
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      position: relative;
+      z-index: 3;
+    }
+    .lamina-cta .seal { margin: 0 auto 2px; }
+    .lamina-cta .open-hint { margin-top: 0; padding-top: 10px; }
+
     /* Gift / envelope */
     .gift-wrap {
       perspective: 1200px;
       width: 100%;
-      max-width: 520px;
+      max-width: 960px;
       margin: 0 auto 10px;
+    }
+
+    .gift-lamina {
+      cursor: pointer;
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+      transform-origin: center top;
+    }
+    .gift-lamina:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 30px 85px rgba(0,0,0,0.42), inset 0 0 0 1px rgba(255,255,255,0.05);
+    }
+    .gift-lamina.opening {
+      animation: cardOpen 0.9s ease forwards;
+      pointer-events: none;
     }
 
     .gift-card {
@@ -1364,6 +1390,7 @@
       .ticket-stub { padding: 0 24px 26px; }
       .ticket-footer { padding: 14px 24px; }
       .gift-card { padding: 38px 24px 32px; }
+      .gift-wrap { max-width: 100%; }
       .teaser-card { padding: 36px 24px 30px; }
       .countdown-card { min-height: 360px; padding: 34px 20px; }
       .message-block { padding-right: 0; }
@@ -1413,96 +1440,83 @@
     </div>
     <p class="subtitle">Esta Navidad preparé algo muy especial para ti, con todo mi cariño y una sorpresa que espero te haga muy feliz.</p>
 
-    <section class="christmas-lamina" aria-label="Recuerdos especiales en Navidad">
-      <div class="lamina-top">
-        <p class="lamina-kicker">Un recuerdo muy especial</p>
-        <h2 class="lamina-title">Momentos que iluminan la Navidad</h2>
-      </div>
+    <div class="gift-wrap" id="giftWrap">
+      <section class="christmas-lamina gift-lamina" id="giftCard" role="button" tabindex="0" aria-label="Abrir el regalo" aria-expanded="false">
+        <div class="lamina-top">
+          <p class="lamina-kicker">Un recuerdo muy especial</p>
+          <h2 class="lamina-title">Momentos que iluminan la Navidad</h2>
+        </div>
 
-      <div class="lamina-scene">
-        <div class="lamina-frame">
-          <div class="frame-lights" aria-hidden="true">
-            <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-          </div>
+        <div class="lamina-scene">
+          <div class="lamina-frame">
+            <div class="frame-lights" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
 
-          <div class="photo-garland" aria-label="Fotos en bolitas navideñas">
-            <svg class="garland-rope" viewBox="0 0 1000 180" preserveAspectRatio="none" aria-hidden="true">
-              <path d="M0,30 C130,120 260,120 390,75 S650,10 760,65 S930,140 1000,60" />
-              <path d="M0,20 C150,110 280,105 420,60 S680,5 800,58 S940,120 1000,45" />
-            </svg>
+            <div class="photo-garland" aria-label="Fotos en bolitas navideñas">
+              <svg class="garland-rope" viewBox="0 0 1000 180" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M0,30 C130,120 260,120 390,75 S650,10 760,65 S930,140 1000,60" />
+                <path d="M0,20 C150,110 280,105 420,60 S680,5 800,58 S940,120 1000,45" />
+              </svg>
 
-            <div class="baubles-row">
-              <figure class="bauble bauble-red">
-                <div class="bauble-hanger" aria-hidden="true">
-                  <span class="string"></span>
-                  <span class="cap"></span>
-                </div>
-                <div class="bauble-ball">
-                  <img src="foto-navidad-1.jpg" alt="Foto especial 1">
-                  <span class="bauble-shine" aria-hidden="true"></span>
-                </div>
-                <figcaption class="bauble-label">Con cariño</figcaption>
-              </figure>
+              <div class="baubles-row">
+                <figure class="bauble bauble-red">
+                  <div class="bauble-hanger" aria-hidden="true">
+                    <span class="string"></span>
+                    <span class="cap"></span>
+                  </div>
+                  <div class="bauble-ball">
+                    <img src="foto-navidad-1.jpg" alt="Foto especial 1">
+                    <span class="bauble-shine" aria-hidden="true"></span>
+                  </div>
+                  <figcaption class="bauble-label">Con cariño</figcaption>
+                </figure>
 
-              <figure class="bauble bauble-gold">
-                <div class="bauble-hanger" aria-hidden="true">
-                  <span class="string"></span>
-                  <span class="cap"></span>
-                </div>
-                <div class="bauble-ball">
-                  <img src="foto-navidad-2.jpg" alt="Foto especial 2">
-                  <span class="bauble-shine" aria-hidden="true"></span>
-                </div>
-                <figcaption class="bauble-label">Tu sonrisa</figcaption>
-              </figure>
+                <figure class="bauble bauble-gold">
+                  <div class="bauble-hanger" aria-hidden="true">
+                    <span class="string"></span>
+                    <span class="cap"></span>
+                  </div>
+                  <div class="bauble-ball">
+                    <img src="foto-navidad-2.jpg" alt="Foto especial 2">
+                    <span class="bauble-shine" aria-hidden="true"></span>
+                  </div>
+                  <figcaption class="bauble-label">Tu sonrisa</figcaption>
+                </figure>
 
-              <figure class="bauble bauble-green">
-                <div class="bauble-hanger" aria-hidden="true">
-                  <span class="string"></span>
-                  <span class="cap"></span>
-                </div>
-                <div class="bauble-ball">
-                  <img src="foto-navidad-3.jpg" alt="Foto especial 3">
-                  <span class="bauble-shine" aria-hidden="true"></span>
-                </div>
-                <figcaption class="bauble-label">Un momento lindo</figcaption>
-              </figure>
+                <figure class="bauble bauble-green">
+                  <div class="bauble-hanger" aria-hidden="true">
+                    <span class="string"></span>
+                    <span class="cap"></span>
+                  </div>
+                  <div class="bauble-ball">
+                    <img src="foto-navidad-3.jpg" alt="Foto especial 3">
+                    <span class="bauble-shine" aria-hidden="true"></span>
+                  </div>
+                  <figcaption class="bauble-label">Un momento lindo</figcaption>
+                </figure>
+              </div>
             </div>
           </div>
         </div>
-      </div>
-      <p class="intro-note">Un pedacito de tus recuerdos <span>para empezar esta sorpresa</span></p>
-    </section>
 
-    <div class="gift-wrap" id="giftWrap">
-      <div class="gift-card" id="giftCard" role="button" tabindex="0" aria-label="Abrir el regalo" aria-expanded="false">
-        <div class="ornament">
-          <span class="line"></span>
-          <span aria-hidden="true">❄</span>
-          <span class="line right"></span>
+        <p class="intro-note">Un pedacito de tus recuerdos <span>para empezar esta sorpresa</span></p>
+
+        <div class="lamina-cta">
+          <div class="seal" aria-hidden="true">
+            <span class="seal-pulse"></span>
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 21s-7.5-4.35-10.2-8.7C.33 10.04.6 7.2 2.34 5.1 3.42 3.78 5.04 3 6.84 3c1.98 0 3.78.96 5.16 2.52C13.38 3.96 15.18 3 17.16 3c1.8 0 3.42.78 4.5 2.1 1.74 2.1 2.01 4.94.54 7.2C19.5 16.65 12 21 12 21z" fill="#7a4a12" fill-opacity="0.9"/>
+              <path d="M12 19.2s-6.3-3.66-8.58-7.32c-1.23-1.98-1.02-4.32.42-6.06.9-1.08 2.22-1.74 3.72-1.74 1.74 0 3.3.9 4.44 2.34 1.14-1.44 2.7-2.34 4.44-2.34 1.5 0 2.82.66 3.72 1.74 1.44 1.74 1.65 4.08.42 6.06C18.3 15.54 12 19.2 12 19.2z" fill="#a86a1a"/>
+            </svg>
+          </div>
+          <div class="open-hint">
+            <span class="dot"></span>
+            <span>Toca para abrir tu regalo</span>
+            <span class="dot"></span>
+          </div>
         </div>
-
-        <p class="gift-to">Para la mejor mamá del mundo</p>
-        <h2 class="gift-name">Mamá</h2>
-        <p class="gift-note">
-          Porque mereces lo más bonito del mundo,
-          preparé este regalo con mucho amor para verte sonreír.
-        </p>
-
-        <div class="seal" aria-hidden="true">
-          <span class="seal-pulse"></span>
-          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M12 21s-7.5-4.35-10.2-8.7C.33 10.04.6 7.2 2.34 5.1 3.42 3.78 5.04 3 6.84 3c1.98 0 3.78.96 5.16 2.52C13.38 3.96 15.18 3 17.16 3c1.8 0 3.42.78 4.5 2.1 1.74 2.1 2.01 4.94.54 7.2C19.5 16.65 12 21 12 21z" fill="#7a4a12" fill-opacity="0.9"/>
-            <path d="M12 19.2s-6.3-3.66-8.58-7.32c-1.23-1.98-1.02-4.32.42-6.06.9-1.08 2.22-1.74 3.72-1.74 1.74 0 3.3.9 4.44 2.34 1.14-1.44 2.7-2.34 4.44-2.34 1.5 0 2.82.66 3.72 1.74 1.44 1.74 1.65 4.08.42 6.06C18.3 15.54 12 19.2 12 19.2z" fill="#a86a1a"/>
-          </svg>
-        </div>
-
-        <div class="open-hint">
-          <span class="dot"></span>
-          <span>Toca para abrir tu regalo</span>
-          <span class="dot"></span>
-        </div>
-      </div>
+      </section>
     </div>
 
     <div class="teaser" id="teaser" aria-hidden="true">
