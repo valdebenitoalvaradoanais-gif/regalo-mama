@@ -10,18 +10,16 @@
   <style>
     :root {
       --wine: #6b1f1f;
-      --wine-dark: #4a1414;
       --gold: #c79a3b;
       --gold-soft: #efdcae;
       --green: #2f6b4f;
       --paper: #fbf7f1;
       --ink: #2b1d1b;
-      --muted: #6a5a55;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      padding: 24px;
+      padding: 16px;
       background: #efe7da;
       color: var(--ink);
       font-family: 'Montserrat', sans-serif;
@@ -29,40 +27,33 @@
       print-color-adjust: exact;
     }
     .page {
-      width: min(100%, 920px);
+      width: min(100%, 900px);
       margin: 0 auto;
       background: var(--paper);
       border: 1px solid #dccda8;
       box-shadow: 0 18px 50px rgba(0,0,0,0.12);
-      padding: 28px;
+      padding: 18px;
       position: relative;
       overflow: hidden;
     }
     .page::before {
       content: '';
       position: absolute;
-      inset: 12px;
+      inset: 10px;
       border: 1px solid rgba(184, 137, 46, 0.55);
       pointer-events: none;
     }
-    .corner {
-      position: absolute;
-      width: 90px;
-      height: 90px;
-      z-index: 2;
-      opacity: 0.9;
-      pointer-events: none;
-    }
-    .corner.tl { top: 18px; left: 18px; }
-    .corner.tr { top: 18px; right: 18px; transform: scaleX(-1); }
-    .corner.bl { bottom: 18px; left: 18px; transform: scaleY(-1); }
-    .corner.br { bottom: 18px; right: 18px; transform: scale(-1); }
+    .corner { position: absolute; width: 72px; height: 72px; z-index: 2; opacity: 0.9; pointer-events: none; }
+    .corner.tl { top: 14px; left: 14px; }
+    .corner.tr { top: 14px; right: 14px; transform: scaleX(-1); }
+    .corner.bl { bottom: 14px; left: 14px; transform: scaleY(-1); }
+    .corner.br { bottom: 14px; right: 14px; transform: scale(-1); }
     .corner svg { width: 100%; height: 100%; display: block; }
 
     .inner {
       position: relative;
       z-index: 1;
-      padding: 28px 24px 20px;
+      padding: 18px 18px 14px;
       border: 1px solid rgba(184, 137, 46, 0.18);
       background:
         radial-gradient(ellipse at top, rgba(232, 211, 160, 0.30), rgba(232,211,160,0) 55%),
@@ -70,224 +61,175 @@
     }
     .top {
       text-align: center;
-      padding: 8px 10px 20px;
+      padding: 4px 8px 14px;
       border-bottom: 1px solid rgba(184,137,46,0.35);
-      position: relative;
     }
-    .garland {
-      display: flex;
-      justify-content: center;
-      gap: 10px;
-      margin: 0 auto 14px;
-      flex-wrap: wrap;
-    }
-    .garland span {
-      width: 10px; height: 10px; border-radius: 50%;
-      box-shadow: 0 0 0 2px rgba(255,255,255,0.35) inset;
-    }
+    .garland { display: flex; justify-content: center; gap: 8px; margin: 0 auto 10px; flex-wrap: wrap; }
+    .garland span { width: 9px; height: 9px; border-radius: 50%; box-shadow: 0 0 0 2px rgba(255,255,255,0.35) inset; }
     .garland span:nth-child(4n+1){ background:#d35a5a; }
     .garland span:nth-child(4n+2){ background:#e2bf63; }
     .garland span:nth-child(4n+3){ background:#5da87a; }
     .garland span:nth-child(4n){ background:#d89a4a; }
 
     .eyebrow {
-      font-size: 11px;
-      letter-spacing: 0.32em;
+      font-size: 10px;
+      letter-spacing: 0.30em;
       text-transform: uppercase;
       color: #8a6530;
       font-weight: 700;
-      margin: 0 0 14px;
+      margin: 0 0 10px;
     }
     h1 {
       margin: 0;
       font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: clamp(42px, 6.5vw, 76px);
+      font-size: clamp(34px, 5vw, 60px);
       line-height: 0.95;
       color: var(--wine);
       font-weight: 700;
-      text-wrap: balance;
     }
     h1 .script {
       display: block;
       font-size: 0.44em;
-      margin-top: 14px;
+      margin-top: 10px;
       color: #7a5a2a;
       font-family: 'Montserrat', sans-serif;
-      letter-spacing: 0.20em;
+      letter-spacing: 0.18em;
       text-transform: uppercase;
       font-weight: 500;
     }
     .intro {
-      margin: 20px auto 0;
+      margin: 14px auto 0;
       max-width: 640px;
-      font-size: 15px;
-      line-height: 1.9;
+      font-size: 13px;
+      line-height: 1.7;
       color: #4f3f3b;
     }
     .intro strong { color: #6b2a2a; }
 
     .content {
       display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 28px;
-      align-items: center;
-      padding: 28px 6px 8px;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 20px;
+      align-items: start;
+      padding: 18px 4px 6px;
     }
     .label {
-      font-size: 10px;
+      font-size: 9px;
       letter-spacing: 0.24em;
       text-transform: uppercase;
       color: #8a6530;
       font-weight: 700;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
       display: block;
     }
     .message {
       font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 32px;
-      line-height: 1.5;
+      font-size: 28px;
+      line-height: 1.35;
       color: #3b2624;
-      margin: 0 0 20px;
+      margin: 0 0 14px;
       text-wrap: balance;
     }
     .message em { color: #7a3430; font-style: italic; }
-    .mystery-box {
-      margin: 0 0 22px;
-      padding: 16px 18px;
-      border: 1px solid rgba(184,137,46,0.28);
-      background: linear-gradient(180deg, rgba(255,250,242,0.9), rgba(249,242,227,0.9));
-      border-radius: 6px;
-    }
-    .mystery-box p {
-      margin: 0;
-      font-size: 14px;
-      line-height: 1.85;
-      color: #5a4540;
-    }
-    .details {
-      display: grid;
-      gap: 10px;
-      max-width: 520px;
-    }
+    .details { display: grid; gap: 8px; max-width: 480px; }
     .detail {
-      padding: 10px 0;
+      padding: 8px 0;
       border-bottom: 1px dashed rgba(138,101,48,0.35);
       display: grid;
-      grid-template-columns: 120px 1fr;
+      grid-template-columns: 110px 1fr;
       gap: 10px;
       align-items: baseline;
     }
-    .detail:last-child { border-bottom: none; }
-    .detail .k {
+    .k {
       font-size: 9px;
       letter-spacing: 0.2em;
       text-transform: uppercase;
       color: #7d675c;
       font-weight: 700;
     }
-    .detail .v {
+    .v {
       font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 26px;
+      font-size: 24px;
       color: #3a2322;
-      line-height: 1.2;
+      line-height: 1.15;
       font-weight: 600;
     }
 
     .qr-panel {
       text-align: center;
-      padding: 24px 18px 20px;
+      padding: 16px 14px 14px;
       border: 1px solid rgba(184,137,46,0.40);
       background: linear-gradient(180deg, #fffaf2, #f8f0df);
       border-radius: 10px;
       position: relative;
     }
-    .qr-panel::before {
+    .qr-panel::before, .qr-panel::after {
       content: '✦';
       position: absolute;
-      top: 10px; left: 14px;
+      top: 8px;
       color: rgba(199,154,59,0.7);
-      font-size: 14px;
+      font-size: 13px;
     }
-    .qr-panel::after {
-      content: '✦';
-      position: absolute;
-      top: 10px; right: 14px;
-      color: rgba(199,154,59,0.7);
-      font-size: 14px;
-    }
+    .qr-panel::before { left: 12px; }
+    .qr-panel::after { right: 12px; }
     .gift-icon {
-      width: 52px;
-      height: 52px;
-      margin: 0 auto 10px;
-      border-radius: 50%;
+      width: 44px; height: 44px; margin: 0 auto 8px; border-radius: 50%;
       background: linear-gradient(180deg, #f3df9a, #d2a445);
-      display: grid;
-      place-items: center;
-      box-shadow: 0 8px 16px rgba(0,0,0,0.08);
-      color: #6e4a11;
+      display: grid; place-items: center; box-shadow: 0 8px 16px rgba(0,0,0,0.08);
     }
-    .gift-icon svg { width: 28px; height: 28px; display: block; }
+    .gift-icon svg { width: 24px; height: 24px; display: block; }
     .qr-panel h2 {
-      margin: 0 0 8px;
+      margin: 0 0 6px;
       font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 34px;
+      font-size: 30px;
       color: var(--wine);
       font-weight: 700;
       line-height: 1.05;
     }
-    .qr-panel p {
-      margin: 0 0 16px;
-      font-size: 12px;
-      line-height: 1.8;
-      color: #5f4f4a;
-    }
+    .qr-panel p { margin: 0 0 10px; font-size: 11px; line-height: 1.65; color: #5f4f4a; }
+    .qr-panel p strong { color: #6b2a2a; }
     .qr-frame {
       display: inline-block;
-      padding: 12px;
+      padding: 10px;
       background: #fff;
       border: 2px solid #d8c79c;
       border-radius: 8px;
       box-shadow: 0 8px 18px rgba(0,0,0,0.06);
-      position: relative;
     }
-    .qr-frame img {
-      width: 220px;
-      height: 220px;
-      display: block;
-    }
+    .qr-frame img { width: 170px; height: 170px; display: block; }
     .scan {
-      margin-top: 14px;
-      font-size: 11px;
+      margin-top: 10px;
+      font-size: 10px;
       letter-spacing: 0.2em;
       text-transform: uppercase;
       color: #7a4a2a;
       font-weight: 800;
     }
     .url {
-      margin-top: 10px;
-      font-size: 10px;
-      line-height: 1.6;
+      margin-top: 8px;
+      font-size: 9px;
+      line-height: 1.5;
       color: #6a5a55;
       word-break: break-word;
     }
     .footer {
-      margin-top: 20px;
-      padding-top: 16px;
+      margin-top: 14px;
+      padding-top: 12px;
       border-top: 1px solid rgba(184,137,46,0.35);
       display: flex;
       justify-content: space-between;
-      gap: 16px;
+      gap: 12px;
       flex-wrap: wrap;
       align-items: center;
-      font-size: 10px;
+      font-size: 9px;
       letter-spacing: 0.16em;
       text-transform: uppercase;
       color: #7a665b;
     }
     .footer strong { color: var(--wine); }
     .actions {
-      width: min(100%, 920px);
-      margin: 16px auto 0;
+      width: min(100%, 900px);
+      margin: 14px auto 0;
       display: flex;
       gap: 12px;
       justify-content: center;
@@ -308,26 +250,63 @@
     }
     .btn.primary { background: #d8b25a; color: #3a240c; }
     .hint {
-      width: min(100%, 920px);
+      width: min(100%, 900px);
       margin: 10px auto 0;
       text-align: center;
       font-size: 12px;
       color: #6a5a55;
       line-height: 1.7;
     }
+
     @media (max-width: 800px) {
       .content { grid-template-columns: 1fr; }
       .qr-panel { max-width: 420px; margin: 0 auto; width: 100%; }
-      .message { font-size: 28px; }
+      .message { font-size: 26px; }
       .detail { grid-template-columns: 1fr; gap: 2px; }
     }
+
     @media print {
-      body { background: white; padding: 0; }
-      .page { box-shadow: none; width: 100%; margin: 0; border: none; }
+      body { background: white; padding: 0; margin: 0; }
+      .page {
+        box-shadow: none;
+        width: 100%;
+        max-width: none;
+        margin: 0;
+        padding: 10px;
+        border: none;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .page::before { inset: 6px; }
+      .corner { width: 58px; height: 58px; }
+      .corner.tl { top: 8px; left: 8px; }
+      .corner.tr { top: 8px; right: 8px; }
+      .corner.bl { bottom: 8px; left: 8px; }
+      .corner.br { bottom: 8px; right: 8px; }
+      .inner { padding: 12px 14px 10px; }
+      .top { padding: 2px 6px 10px; }
+      .garland { margin-bottom: 6px; gap: 6px; }
+      .garland span { width: 8px; height: 8px; }
+      .eyebrow { margin-bottom: 8px; font-size: 9px; }
+      h1 { font-size: 48px; }
+      h1 .script { margin-top: 8px; font-size: 0.42em; }
+      .intro { margin-top: 10px; font-size: 11.5px; line-height: 1.55; max-width: 620px; }
+      .content { padding: 12px 2px 4px; gap: 14px; align-items: center; }
+      .message { font-size: 24px; line-height: 1.3; margin-bottom: 10px; }
+      .detail { padding: 6px 0; }
+      .v { font-size: 22px; }
+      .qr-panel { padding: 12px 10px 10px; }
+      .gift-icon { width: 38px; height: 38px; margin-bottom: 6px; }
+      .gift-icon svg { width: 20px; height: 20px; }
+      .qr-panel h2 { font-size: 26px; margin-bottom: 4px; }
+      .qr-panel p { font-size: 10px; line-height: 1.45; margin-bottom: 8px; }
+      .qr-frame { padding: 8px; }
+      .qr-frame img { width: 150px; height: 150px; }
+      .scan { margin-top: 8px; font-size: 9px; }
+      .url { margin-top: 6px; font-size: 8.5px; }
+      .footer { margin-top: 10px; padding-top: 8px; font-size: 8px; }
       .actions, .hint { display: none !important; }
-      .inner { padding: 18px; }
-      .qr-frame img { width: 210px; height: 210px; }
-      @page { margin: 10mm; size: auto; }
+      @page { size: A4 portrait; margin: 8mm; }
     }
   </style>
 </head>
@@ -407,6 +386,6 @@
     <button class="btn primary" onclick="window.print()">Imprimir / Guardar PDF</button>
     <a class="btn" href="https://valdebenitoalvaradoanais-gif.github.io/regalo-mama/" target="_blank" rel="noopener noreferrer">Ver sorpresa</a>
   </div>
-  <p class="hint">Sugerencia: al imprimir, selecciona tamaño A4 o Carta y activa “Gráficos de fondo” para conservar los colores navideños.</p>
+  <p class="hint">Sugerencia: al imprimir, selecciona A4 o Carta y activa “Gráficos de fondo” para conservar los colores navideños.</p>
 </body>
 </html>
