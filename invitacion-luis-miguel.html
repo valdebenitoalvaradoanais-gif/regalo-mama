@@ -92,16 +92,16 @@
     }
 
     .stage { width: 100%; }
-    .stage-intro, .stage-teaser, .stage-countdown, .stage-reveal {
-      min-height: calc(100svh - 32px);
+    .stage-intro, .stage-teaser, .stage-countdown, .stage-reveal, .stage-details {
+      min-height: calc(100svh - 24px);
       display: none;
       align-items: center;
       justify-content: center;
       flex-direction: column;
-      padding: 8px 0;
+      padding: 6px 0;
     }
     .stage-intro { display: flex; }
-    .stage-teaser.visible, .stage-countdown.visible, .stage-reveal.visible { display: flex; }
+    .stage-teaser.visible, .stage-countdown.visible, .stage-reveal.visible, .stage-details.visible { display: flex; }
 
     .intro-head {
       width: min(100%, 980px);
@@ -255,20 +255,43 @@
       position: relative;
       border-radius: 14px;
       overflow: hidden;
-      min-height: clamp(280px, 46svh, 620px);
-      padding: clamp(10px, 1.6vw, 20px) clamp(10px, 1.6vw, 20px) clamp(12px, 1.8vw, 20px);
+      min-height: min(84svh, 860px);
+      padding: clamp(12px, 2vw, 22px) clamp(12px, 2vw, 22px) clamp(14px, 2vw, 22px);
       background:
-        linear-gradient(180deg, rgba(20,10,10,0.10), rgba(20,10,10,0.18)),
-        url('fondo-navidad-inicio.png') center 58%/cover no-repeat;
+        linear-gradient(180deg, rgba(25,10,10,0.10), rgba(25,10,10,0.18)),
+        url('fondo-navidad-inicio.png') center 55%/cover no-repeat;
       box-shadow: inset 0 0 0 1px rgba(255,235,190,0.18), 0 14px 30px rgba(0,0,0,0.25);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
     }
     .lamina-frame::before {
       content: '';
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(25,10,10,0.06) 0%, rgba(25,10,10,0.02) 35%, rgba(20,8,8,0.20) 100%);
+      background:
+        linear-gradient(180deg, rgba(18,8,8,0.30) 0%, rgba(18,8,8,0.08) 28%, rgba(18,8,8,0.10) 55%, rgba(18,8,8,0.34) 100%);
       pointer-events: none;
     }
+    .intro-inside {
+      position: relative;
+      z-index: 3;
+      text-align: center;
+      padding: 6px 8px 0;
+    }
+    .intro-inside .eyebrow {
+      margin-bottom: 8px;
+      color: #f6e7bf;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.35);
+    }
+    .intro-inside .main-title {
+      font-size: clamp(34px, 6vw, 68px);
+      margin-bottom: 0;
+      color: #fff6dc;
+      text-shadow: 0 4px 24px rgba(0,0,0,0.45);
+    }
+    .intro-inside .main-title em { color: #f0cf78; }
     .frame-lights {
       display: flex;
       justify-content: space-between;
@@ -875,15 +898,41 @@
     .reveal {
       display: none;
       width: 100%;
-      max-width: 820px;
-      margin-top: 10px;
+      max-width: 1200px;
+      margin: 0 auto;
       animation: revealIn 1s ease both;
     }
-    .reveal.visible { display: block; }
+    .reveal.visible { display: flex; }
     @keyframes revealIn {
       0% { opacity: 0; transform: translateY(30px) scale(0.98); }
       100% { opacity: 1; transform: translateY(0) scale(1); }
     }
+    .reveal .ticket { width: 100%; margin: auto; max-height: calc(100svh - 32px); overflow-y: auto; }
+    .reveal-lamina { max-width: 920px; }
+    .reveal-hero-only {
+      padding: clamp(20px, 3vw, 34px) clamp(16px, 3vw, 34px) clamp(18px, 2.5vw, 28px);
+      min-height: min(84svh, 860px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .reveal-hero-only .ticket-hero { width: 100%; justify-content: center; }
+    .reveal-hero-only .ticket-hero-text { max-width: 860px; margin: 0 auto; }
+    .artist-name-hero { font-size: clamp(58px, 10vw, 124px); margin-bottom: 8px; }
+    .artist-name-hero span { font-size: clamp(16px, 2.2vw, 24px); margin-top: 10px; }
+    .hero-photo-big { width: min(100%, 720px); margin-top: 16px; }
+    .hero-photo-big img {
+      width: 100%;
+      height: auto;
+      max-height: min(52svh, 620px);
+      object-fit: cover;
+      object-position: center 18%;
+      display: block;
+    }
+    .reveal-next-btn { margin-top: 18px; min-width: 260px; }
+    .details-lamina { max-width: 1040px; }
+    .details-top { padding: 28px 34px 24px; }
+    .artist-name-details { font-size: clamp(46px, 7vw, 92px); }
 
     .ticket {
       background: linear-gradient(135deg, #fdfaf4 0%, #f5ebd8 48%, #efe2c8 100%);
@@ -1430,6 +1479,13 @@
     }
 
     /* Responsive */
+    /* orientation portrait tuning */
+    @media (orientation: portrait) {
+      .lamina-frame { min-height: min(84svh, 860px); }
+      .hero-photo-big img { max-height: 52svh; }
+      .reveal-hero-only { min-height: min(84svh, 860px); }
+    }
+
     @media (max-width: 900px) {
       body { padding: 10px 10px 16px; }
       .stage-intro, .stage-teaser, .stage-countdown, .stage-reveal { min-height: calc(100svh - 20px); padding: 4px 0; }
@@ -1446,7 +1502,7 @@
       .hero-photo { padding: 6px; margin-top: 12px; max-width: 100%; }
       .hero-photo img { max-height: 34svh; object-fit: cover; object-position: center top; }
       .christmas-lamina { padding: 12px 10px 10px; margin: 4px auto 8px; }
-      .lamina-frame { min-height: min(56svh, 500px); padding: 10px 8px 12px; background-position: center 58%; }
+      .lamina-frame { min-height: min(82svh, 760px); padding: 10px 8px 0; background-position: center 58%; }
       .surprise-big { font-size: clamp(28px, 7.5vw, 44px); line-height: 1; }
       .surprise-small { font-size: 11px; letter-spacing: 0.1em; }
       .garland-rope { height: 108px; top: -4px; }
@@ -1463,71 +1519,85 @@
     }
 
     @media (max-width: 520px) and (orientation: portrait) {
-      .photo-garland { padding-top: 8px; }
+      .intro-inside { padding-top: 4px; }
+      .intro-inside .eyebrow { font-size: 9px; margin-bottom: 6px; letter-spacing: 0.22em; }
+      .intro-inside .main-title { font-size: clamp(34px, 9.5vw, 52px); line-height: 1.0; }
+      .lamina-frame { min-height: min(84svh, 820px); padding: 10px 8px 0; background-position: center 56%; }
+      .photo-garland { padding-top: 10px; margin-top: 0; }
       .garland-rope { height: 96px; top: -2px; }
-      .baubles-row { gap: 2px; }
+      .baubles-row { gap: 2px; max-width: 100%; }
+      .bauble { max-width: 104px; }
       .bauble:nth-child(1), .bauble:nth-child(3) { margin-top: 22px; }
       .bauble:nth-child(2) { margin-top: 2px; }
+      .bauble:nth-child(1) .bauble-hanger .string, .bauble:nth-child(3) .bauble-hanger .string { height: 24px; }
+      .bauble:nth-child(2) .bauble-hanger .string { height: 14px; }
+      .bauble-ball { width: min(100%, 90px); padding: 5px; }
       .bauble-label { display: none; }
-      .lamina-title { font-size: clamp(22px, 6vw, 30px); }
-      .ticket-body { grid-template-columns: 1fr; }
-      .artist-name { font-size: clamp(48px, 14vw, 72px); }
-      .intro-head .subtitle { display: none; }
-      .intro-head .festive-line { margin-bottom: 4px; }
-      .lamina-frame { min-height: min(58svh, 460px); }
-      .bauble { max-width: 104px; }
-      .bauble-ball { width: min(100%, 88px); padding: 5px; }
-      .bauble-label { font-size: 13px; }
-      .surprise-big { font-size: clamp(26px, 8vw, 40px); }
+      .inside-cta { padding: 14px 8px 10px; margin-top: auto; }
+      .surprise-big { font-size: clamp(30px, 8.8vw, 42px); margin-bottom: 4px; }
+      .surprise-small { font-size: 10px; margin-bottom: 8px; }
       .open-hint { font-size: 9px; gap: 8px; }
+      .seal { width: 64px; height: 64px; }
+      .seal svg { width: 34px; height: 34px; }
+
+      .reveal-hero-only { padding: 18px 12px 14px; min-height: min(84svh, 780px); }
+      .ticket-label { font-size: 9px; letter-spacing: 0.22em; }
+      .ticket-presents { font-size: 16px; }
+      .artist-name-hero { font-size: clamp(52px, 14vw, 84px); line-height: 0.9; }
+      .artist-name-hero span { font-size: 16px; }
+      .ticket-tagline { font-size: 17px; margin-bottom: 8px; }
+      .hero-photo-big { width: 100%; margin-top: 10px; }
+      .hero-photo-big img { max-height: 52svh; object-position: center 18%; }
+      .hero-photo-caption { font-size: 9px; margin-top: 8px; }
+      .reveal-next-btn { width: 100%; min-width: 0; margin-top: 14px; }
     }
 
     @media (orientation: landscape) and (max-height: 520px) {
-      .orientation-hint { display: none; }
       body { padding: 6px 10px 8px; }
-      .stage-intro, .stage-teaser, .stage-countdown, .stage-reveal { min-height: calc(100svh - 12px); padding: 2px 0; }
-      .intro-head { margin-bottom: 2px; }
-      .eyebrow { margin-bottom: 3px; font-size: 9px; }
-      .main-title { font-size: clamp(24px, 4.2vw, 40px); margin-bottom: 2px; }
-      .main-title em { margin-top: 2px; }
-      .subtitle { display: none; }
-      .festive-line { margin-bottom: 4px; font-size: 11px; }
-      .garland { height: 24px; margin-bottom: 2px; }
+      .stage-intro, .stage-teaser, .stage-countdown, .stage-reveal, .stage-details { min-height: calc(100svh - 12px); padding: 2px 0; }
       .christmas-lamina { padding: 8px; margin: 2px auto 0; }
-      .lamina-top { margin-bottom: 4px; }
-      .lamina-kicker { margin-bottom: 2px; font-size: 8px; }
-      .lamina-title { font-size: clamp(20px, 2.8vw, 32px); }
-      .lamina-frame { min-height: calc(100svh - 150px); padding: 8px 8px 8px; background-position: center 56%; }
-      .photo-garland { margin-top: 2px; padding-top: 10px; }
-      .garland-rope { height: 100px; top: -8px; }
+      .lamina-frame { min-height: calc(100svh - 28px); padding: 8px 8px 8px; background-position: center 56%; }
+      .intro-inside { padding-top: 2px; }
+      .intro-inside .eyebrow { margin-bottom: 4px; font-size: 9px; }
+      .intro-inside .main-title { font-size: clamp(24px, 4.2vw, 42px); }
+      .photo-garland { margin-top: 0; padding-top: 8px; }
+      .garland-rope { height: 92px; top: -8px; }
       .baubles-row { grid-template-columns: repeat(3, minmax(0,1fr)); max-width: 620px; gap: 8px; }
-      .bauble { max-width: 120px; }
-      .bauble:nth-child(1), .bauble:nth-child(3) { margin-top: 28px; }
-      .bauble:nth-child(2) { margin-top: 4px; }
-      .bauble:nth-child(1) .bauble-hanger .string, .bauble:nth-child(3) .bauble-hanger .string { height: 36px; }
-      .bauble:nth-child(2) .bauble-hanger .string { height: 20px; }
-      .bauble-ball { width: min(100%, 96px); padding: 5px; }
-      .bauble-label { font-size: 13px; margin-top: 4px; }
-      .surprise-cta { margin-top: 2px; padding: 2px 6px 0; }
-      .surprise-big { font-size: clamp(22px, 3.6vw, 38px); margin-bottom: 2px; }
+      .bauble { max-width: 118px; }
+      .bauble:nth-child(1), .bauble:nth-child(3) { margin-top: 24px; }
+      .bauble:nth-child(2) { margin-top: 2px; }
+      .bauble:nth-child(1) .bauble-hanger .string, .bauble:nth-child(3) .bauble-hanger .string { height: 30px; }
+      .bauble:nth-child(2) .bauble-hanger .string { height: 16px; }
+      .bauble-ball { width: min(100%, 92px); padding: 5px; }
+      .bauble-label { display: none; }
+      .inside-cta { margin-top: 0; padding: 6px 8px 2px; background: linear-gradient(180deg, rgba(18,8,8,0.0), rgba(18,8,8,0.22) 35%, rgba(18,8,8,0.34)); }
+      .surprise-big { font-size: clamp(22px, 3.8vw, 38px); margin-bottom: 2px; }
       .surprise-small { font-size: 10px; margin-bottom: 4px; }
-      .seal { width: 52px; height: 52px; }
-      .seal svg { width: 28px; height: 28px; }
-      .open-hint { padding-top: 6px; font-size: 8px; }
+      .seal { width: 50px; height: 50px; }
+      .seal svg { width: 26px; height: 26px; }
+      .open-hint { padding-top: 4px; font-size: 8px; }
+
       .teaser-card { max-height: calc(100svh - 18px); padding: 16px 16px; width: min(100%, 760px); }
       .teaser-title { font-size: 32px; margin-bottom: 8px; }
       .teaser-text { font-size: 13px; line-height: 1.45; }
       .teaser-hint { margin: 10px 0 12px; font-size: 20px; }
       .countdown-card { min-height: calc(100svh - 18px); width: min(100%, 900px); padding: 16px 16px; }
       .countdown-number { font-size: clamp(90px, 20vw, 210px); margin: 4px 0; }
+
       .reveal { max-width: 1180px; }
       .reveal .ticket { max-height: calc(100svh - 18px); }
-      .ticket-top { padding: 16px 18px 12px; }
-      .artist-name { font-size: clamp(40px, 6.5vw, 72px); }
-      .ticket-tagline { font-size: 17px; margin-bottom: 8px; }
-      .hero-photo { margin-top: 8px; max-width: 520px; margin-left:auto; margin-right:auto; }
-      .hero-photo img { max-height: 32svh; object-fit: cover; object-position: center 20%; }
+      .reveal-hero-only { min-height: calc(100svh - 18px); padding: 14px 16px 12px; }
+      .artist-name-hero { font-size: clamp(42px, 7vw, 76px); }
+      .artist-name-hero span { font-size: 14px; margin-top: 6px; }
+      .ticket-presents { font-size: 18px; margin-bottom: 6px; }
+      .ticket-tagline { font-size: 16px; margin-bottom: 6px; }
+      .hero-photo-big { margin-top: 8px; width: min(100%, 540px); }
+      .hero-photo-big img { max-height: 44svh; object-position: center 16%; }
       .hero-photo-caption { display: none; }
+      .reveal-next-btn { margin-top: 10px; padding: 11px 18px; }
+
+      .details-top { padding: 16px 18px 12px; }
+      .artist-name-details { font-size: clamp(40px, 6.5vw, 72px); }
       .ticket-body { grid-template-columns: 1fr 1fr; gap: 10px 18px; padding: 14px 18px; }
       .personal-message { font-size: 17px; line-height: 1.35; }
       .detail-value { font-size: 20px; }
@@ -1665,32 +1735,19 @@
 
   <div class="scene">
     <div class="gift-wrap stage stage-intro" id="giftWrap">
-      <div class="intro-head">
-        <div class="garland" aria-hidden="true">
-          <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
-        </div>
-        <p class="eyebrow">Una sorpresa de Navidad</p>
-        <h1 class="main-title">
-          Feliz Navidad, Mamá
-          <em>tengo un regalo para ti...</em>
-        </h1>
-        <div class="festive-line" aria-hidden="true">
-          <span>✦</span><span class="dot"></span><span>Una sorpresa te espera</span><span class="dot"></span><span>✦</span>
-        </div>
-        <p class="subtitle">Esta Navidad preparé algo muy especial para ti. Gira tu celular en horizontal para verlo mejor.</p>
-        <p class="orientation-hint">Tip: en horizontal se ve completa cada lámina ✨</p>
-      </div>
-
       <section class="christmas-lamina gift-lamina" id="giftCard" role="button" tabindex="0" aria-label="Abrir el regalo" aria-expanded="false">
-        <div class="lamina-top">
-          <p class="lamina-kicker">Una sorpresa navideña para ti</p>
-          <h2 class="lamina-title">Toca para abrir tu regalo</h2>
-        </div>
-
         <div class="lamina-scene">
-          <div class="lamina-frame">
+          <div class="lamina-frame intro-frame">
             <div class="frame-lights" aria-hidden="true">
               <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+
+            <div class="intro-inside">
+              <p class="eyebrow">Una sorpresa de Navidad</p>
+              <h1 class="main-title">
+                Feliz Navidad, Mamá
+                <em>tengo un regalo para ti...</em>
+              </h1>
             </div>
 
             <div class="photo-garland" aria-label="Fotos en bolitas navideñas">
@@ -1754,27 +1811,27 @@
                 </figure>
               </div>
             </div>
-          </div>
-        </div>
 
-        <div class="surprise-cta">
-          <p class="surprise-big">Hay una sorpresa esperándote</p>
-          <p class="surprise-small">Ábrela con un toque</p>
-          <div class="lamina-cta">
-            <div class="seal" aria-hidden="true">
-              <span class="seal-pulse"></span>
-              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <path d="M20 7h-2.2A2.8 2.8 0 0 0 12 4.6 2.8 2.8 0 0 0 6.2 7H4a1 1 0 0 0-1 1v3h18V8a1 1 0 0 0-1-1Z" fill="#8b5a16"/>
-                <path d="M3 11h18v8a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-8Z" fill="#a86a1a"/>
-                <path d="M11 7h2v13h-2V7Z" fill="#f0d78c"/>
-                <path d="M3 11h18v2H3v-2Z" fill="#f0d78c"/>
-                <path d="M12 7c-1.8 0-3.2-1-3.2-2.2S10.2 2.6 12 2.6c.9 1 1.7 2.1 2 3.1.3-1 .9-2.1 1.8-3.1 1.8 0 3.2 1 3.2 2.2S16.6 7 14.8 7H12Z" fill="#f3dea0"/>
-              </svg>
-            </div>
-            <div class="open-hint">
-              <span class="dot"></span>
-              <span>Toca para abrir tu regalo</span>
-              <span class="dot"></span>
+            <div class="surprise-cta inside-cta">
+              <p class="surprise-big">Hay una sorpresa esperándote</p>
+              <p class="surprise-small">Ábrela con un toque</p>
+              <div class="lamina-cta">
+                <div class="seal" aria-hidden="true">
+                  <span class="seal-pulse"></span>
+                  <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M20 7h-2.2A2.8 2.8 0 0 0 12 4.6 2.8 2.8 0 0 0 6.2 7H4a1 1 0 0 0-1 1v3h18V8a1 1 0 0 0-1-1Z" fill="#8b5a16"/>
+                    <path d="M3 11h18v8a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-8Z" fill="#a86a1a"/>
+                    <path d="M11 7h2v13h-2V7Z" fill="#f0d78c"/>
+                    <path d="M3 11h18v2H3v-2Z" fill="#f0d78c"/>
+                    <path d="M12 7c-1.8 0-3.2-1-3.2-2.2S10.2 2.6 12 2.6c.9 1 1.7 2.1 2 3.1.3-1 .9-2.1 1.8-3.1 1.8 0 3.2 1 3.2 2.2S16.6 7 14.8 7H12Z" fill="#f3dea0"/>
+                  </svg>
+                </div>
+                <div class="open-hint">
+                  <span class="dot"></span>
+                  <span>Toca aquí para abrir tu regalo</span>
+                  <span class="dot"></span>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -1805,21 +1862,40 @@
     </div>
 
     <div class="reveal stage stage-reveal" id="reveal">
-      <div class="ticket" id="ticket">
-        <div class="ticket-top">
+      <div class="ticket reveal-lamina" id="ticket">
+        <div class="ticket-top reveal-hero-only">
           <div class="ticket-hero">
             <div class="ticket-hero-text">
               <div class="ticket-label">Regalo Especial de Navidad</div>
               <p class="ticket-presents">Con todo mi amor, te invito a vivir</p>
-              <h2 class="artist-name">
+              <h2 class="artist-name artist-name-hero">
                 Luis Miguel
                 <span>El Sol de México &bull; En Concierto</span>
               </h2>
               <p class="ticket-tagline">"Una noche para cantar, emocionar y celebrar juntos"</p>
-              <figure class="hero-photo">
+              <figure class="hero-photo hero-photo-big">
                 <img src="foto-invitacion.png" alt="Luis Miguel en concierto">
               </figure>
               <p class="hero-photo-caption">Una noche inolvidable</p>
+              <button class="btn primary reveal-next-btn" id="btnShowDetails" type="button">Ver detalles del concierto ✨</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="reveal stage stage-details" id="detailsStage" aria-hidden="true">
+      <div class="ticket details-lamina">
+        <div class="ticket-top details-top">
+          <div class="ticket-hero">
+            <div class="ticket-hero-text">
+              <div class="ticket-label">Detalles del Regalo</div>
+              <p class="ticket-presents">Tu noche especial</p>
+              <h2 class="artist-name artist-name-details">
+                Luis Miguel
+                <span>En Concierto</span>
+              </h2>
             </div>
           </div>
         </div>
@@ -1869,11 +1945,11 @@
         <button class="btn" id="btnPlaySong" type="button">Reproducir canción ♪</button>
         <button class="btn" id="btnPrint" type="button">Guardar / Imprimir</button>
       </div>
-
-      <div class="song-player-hidden" aria-hidden="true">
-        <audio id="lmSong" preload="auto" src="sera-que-no-me-amas.mp3"></audio>
-      </div>
     </div>
+  </div>
+
+  <div class="song-player-hidden" aria-hidden="true">
+    <audio id="lmSong" preload="auto" src="sera-que-no-me-amas.mp3"></audio>
   </div>
 
   <script>
@@ -1911,6 +1987,8 @@
     const teaser = document.getElementById('teaser');
     const countdownStage = document.getElementById('countdownStage');
     const reveal = document.getElementById('reveal');
+    const detailsStage = document.getElementById('detailsStage');
+    const btnShowDetails = document.getElementById('btnShowDetails');
     const btnReveal = document.getElementById('btnReveal');
     const btnSkipCountdown = document.getElementById('btnSkipCountdown');
     const countdownLabel = document.getElementById('countdownLabel');
@@ -2005,6 +2083,15 @@
       setTimeout(burstConfetti, 700);
     }
 
+    function showDetailsStage() {
+      reveal.classList.remove('visible');
+      reveal.style.display = 'none';
+      detailsStage.classList.add('visible');
+      detailsStage.setAttribute('aria-hidden', 'false');
+      detailsStage.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      burstConfetti();
+    }
+
     function runCountdownReveal() {
       if (revealing) return;
       revealing = true;
@@ -2060,11 +2147,14 @@
       await playLuisMiguelSong();
     });
 
+    btnShowDetails.addEventListener('click', showDetailsStage);
+
     // Desbloquea/prepara audio en gestos tempranos (útil en móvil y al proyectar desde celular)
     ['pointerdown','touchstart','click'].forEach((evt) => {
       giftCard.addEventListener(evt, () => { primeLuisMiguelSong(); }, { passive: true });
       btnReveal.addEventListener(evt, () => { primeLuisMiguelSong(); }, { passive: true });
       btnSkipCountdown.addEventListener(evt, () => { primeLuisMiguelSong(); }, { passive: true });
+      btnShowDetails.addEventListener(evt, () => { primeLuisMiguelSong(); }, { passive: true });
     });
 
     giftCard.addEventListener('click', openGift);
