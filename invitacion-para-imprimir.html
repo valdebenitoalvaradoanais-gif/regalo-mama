@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Invitación para imprimir - Luis Miguel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --wine: #5c1a1a;
+      --gold: #b8892e;
+      --gold-soft: #e8d3a0;
+      --paper: #fbf7f1;
+      --ink: #2b1d1b;
+      --muted: #6a5a55;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px;
+      background: #efe7da;
+      color: var(--ink);
+      font-family: 'Montserrat', sans-serif;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .page {
+      width: min(100%, 900px);
+      margin: 0 auto;
+      background: var(--paper);
+      border: 1px solid #dccda8;
+      box-shadow: 0 18px 50px rgba(0,0,0,0.12);
+      padding: 28px;
+      position: relative;
+      overflow: hidden;
+    }
+    .page::before {
+      content: '';
+      position: absolute;
+      inset: 12px;
+      border: 1px solid rgba(184, 137, 46, 0.55);
+      pointer-events: none;
+    }
+    .inner {
+      position: relative;
+      z-index: 1;
+      padding: 24px 24px 18px;
+      border: 1px solid rgba(184, 137, 46, 0.18);
+      background:
+        radial-gradient(ellipse at top, rgba(232, 211, 160, 0.28), rgba(232,211,160,0) 55%),
+        linear-gradient(180deg, #fffdf9 0%, #fbf6ee 100%);
+    }
+    .top {
+      text-align: center;
+      padding: 10px 10px 18px;
+      border-bottom: 1px solid rgba(184,137,46,0.35);
+    }
+    .eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: #8a6530;
+      font-weight: 600;
+      margin: 0 0 14px;
+    }
+    h1 {
+      margin: 0;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(40px, 6vw, 72px);
+      line-height: 0.95;
+      color: var(--wine);
+      font-weight: 700;
+    }
+    h1 span {
+      display: block;
+      font-size: 0.42em;
+      margin-top: 14px;
+      color: #7a5a2a;
+      font-family: 'Montserrat', sans-serif;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+    .intro {
+      margin: 20px auto 0;
+      max-width: 620px;
+      font-size: 15px;
+      line-height: 1.9;
+      color: #4f3f3b;
+    }
+    .content {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 28px;
+      align-items: center;
+      padding: 28px 6px 10px;
+    }
+    .label {
+      font-size: 10px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: #8a6530;
+      font-weight: 600;
+      margin-bottom: 10px;
+      display: block;
+    }
+    .message {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 30px;
+      line-height: 1.55;
+      color: #3b2624;
+      margin: 0 0 22px;
+    }
+    .message em { color: #7a3430; font-style: italic; }
+    .details {
+      display: grid;
+      gap: 12px;
+      max-width: 520px;
+    }
+    .detail {
+      padding: 10px 0;
+      border-bottom: 1px dashed rgba(138,101,48,0.35);
+    }
+    .detail:last-child { border-bottom: none; }
+    .detail .k {
+      display: block;
+      font-size: 9px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #7d675c;
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+    .detail .v {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 26px;
+      color: #3a2322;
+      line-height: 1.2;
+      font-weight: 600;
+    }
+    .qr-panel {
+      text-align: center;
+      padding: 22px 18px;
+      border: 1px solid rgba(184,137,46,0.35);
+      background: #fffaf2;
+      border-radius: 8px;
+    }
+    .qr-panel h2 {
+      margin: 0 0 8px;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 30px;
+      color: var(--wine);
+      font-weight: 600;
+    }
+    .qr-panel p {
+      margin: 0 0 16px;
+      font-size: 12px;
+      line-height: 1.8;
+      color: #5f4f4a;
+    }
+    .qr-frame {
+      display: inline-block;
+      padding: 12px;
+      background: #fff;
+      border: 1px solid #d8c79c;
+      border-radius: 6px;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.06);
+    }
+    .qr-frame img {
+      width: 220px;
+      height: 220px;
+      display: block;
+    }
+    .scan {
+      margin-top: 14px;
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #7a5a3a;
+      font-weight: 700;
+    }
+    .url {
+      margin-top: 10px;
+      font-size: 11px;
+      line-height: 1.6;
+      color: #6a5a55;
+      word-break: break-word;
+    }
+    .footer {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(184,137,46,0.35);
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      align-items: center;
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #7a665b;
+    }
+    .footer strong { color: var(--wine); }
+    .actions {
+      width: min(100%, 900px);
+      margin: 16px auto 0;
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn {
+      appearance: none;
+      border: 1px solid #b8892e;
+      background: #fffaf1;
+      color: #5a3a18;
+      padding: 12px 20px;
+      font: 600 11px/1 'Montserrat', sans-serif;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      border-radius: 3px;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn.primary { background: #d8b25a; color: #3a240c; }
+    .hint {
+      width: min(100%, 900px);
+      margin: 10px auto 0;
+      text-align: center;
+      font-size: 12px;
+      color: #6a5a55;
+      line-height: 1.7;
+    }
+    @media (max-width: 800px) {
+      .content { grid-template-columns: 1fr; }
+      .qr-panel { max-width: 420px; margin: 0 auto; width: 100%; }
+      .message { font-size: 26px; }
+    }
+    @media print {
+      body { background: white; padding: 0; }
+      .page { box-shadow: none; width: 100%; margin: 0; border: none; }
+      .actions, .hint { display: none !important; }
+      .inner { padding: 18px; }
+      .qr-frame img { width: 210px; height: 210px; }
+      @page { margin: 10mm; size: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="inner">
+      <header class="top">
+        <p class="eyebrow">Feliz Navidad • Regalo Especial</p>
+        <h1>
+          Luis Miguel
+          <span>Una invitación para ti, mamá</span>
+        </h1>
+        <p class="intro">Hay una sorpresa muy especial preparada para ti. Escanea el código QR para abrir tu invitación y descubrir este regalo.</p>
+      </header>
+
+      <main class="content">
+        <section>
+          <span class="label">Para mamá</span>
+          <p class="message">Esta Navidad te regalo una noche inolvidable para ver a <em>Luis Miguel</em> en concierto.</p>
+
+          <div class="details">
+            <div class="detail">
+              <span class="k">Fecha</span>
+              <div class="v">18 de diciembre del 2027</div>
+            </div>
+            <div class="detail">
+              <span class="k">Hora</span>
+              <div class="v">Por confirmar</div>
+            </div>
+            <div class="detail">
+              <span class="k">Recinto</span>
+              <div class="v">Estadio Nacional</div>
+            </div>
+          </div>
+        </section>
+
+        <aside class="qr-panel">
+          <h2>Abre tu invitación</h2>
+          <p>Escanea este código con la cámara de tu celular para ver la invitación digital.</p>
+          <div class="qr-frame">
+            <img src="qr-invitacion.png" alt="Código QR para abrir la invitación">
+          </div>
+          <div class="scan">Escanéame</div>
+          <div class="url">https://valdebenitoalvaradoanais-gif.github.io/regalo-mama/</div>
+        </aside>
+      </main>
+
+      <footer class="footer">
+        <div><strong>Con todo mi cariño</strong></div>
+        <div>Feliz Navidad</div>
+      </footer>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button class="btn primary" onclick="window.print()">Imprimir / Guardar PDF</button>
+    <a class="btn" href="https://valdebenitoalvaradoanais-gif.github.io/regalo-mama/" target="_blank" rel="noopener noreferrer">Abrir invitación</a>
+  </div>
+  <p class="hint">Sugerencia: al imprimir, selecciona tamaño A4 o Carta y activa “Gráficos de fondo” si quieres conservar mejor los tonos.</p>
+</body>
+</html>
